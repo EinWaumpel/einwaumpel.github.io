@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lernzettel Chemie: Bindung, Polarität, Wasser</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root{--paper:#F3F4EF;--ink:#16222B;--mute:#53636D;--hi:#FFD84A;--neg:#E8512F;--pos:#2B73E0;--line:#D3D9D1;--soft:#E7ECE5;--bb:#16222B;--bf:#F3F4EF;
+--d:"Bricolage Grotesque","Trebuchet MS",sans-serif;--b:"Literata",Georgia,serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#11181D;--ink:#E8EEE9;--mute:#9FB0B8;--neg:#FF7A5A;--pos:#6FA3FF;--line:#2A363D;--soft:#1A242B;--bb:#223039;--bf:#E8EEE9}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.06rem/1.7 var(--b)}
+h1,h2,h3{font-family:var(--d);line-height:1.08;margin:0 0 .5em;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800}h2{font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:800}h3{font-size:1.25rem;font-weight:700}
+p{margin:0 0 1em;max-width:62ch}a{color:inherit}
+mark{background:var(--hi);color:#16222B;padding:.05em .25em;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--ink);padding-top:env(safe-area-inset-top,0px);display:flex;overflow-x:auto;font:700 clamp(.8rem,1.4vw,1rem) var(--d)}
+nav a{flex:1 0 auto;text-align:center;padding:.8rem clamp(.7rem,1.6vw,1.5rem);text-decoration:none;white-space:nowrap;border-right:1px solid var(--line)}nav a:last-child{border-right:0}nav a:hover,nav a:focus-visible,nav a.on{background:var(--hi);color:#16222B;outline:none}
+.w{max-width:1080px;margin:0 auto;padding:4rem 1.25rem}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+.hero p{font-size:1.2rem}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:var(--d);font-weight:700;fill:currentColor}
+.aH{fill:#fff;stroke:#16222B;stroke-width:2}.aO{fill:var(--neg)}.aC{fill:#5C6B75}.aN{fill:var(--pos)}.aCl{fill:#3FA66B}
+.tw{fill:#fff!important}.th{fill:#16222B!important}
+.ln{stroke:currentColor;stroke-width:4;stroke-linecap:round}.dash{stroke:currentColor;stroke-width:3;stroke-dasharray:3 8;stroke-linecap:round}
+.n{color:var(--neg)}.p{color:var(--pos)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.kasten{border-left:6px solid var(--hi);background:var(--soft);padding:1rem 1.25rem;margin:1.5rem 0;max-width:62ch}
+.kasten b{font-family:var(--d)}
+table{border-collapse:collapse;width:100%;font-size:.98rem}th,td{padding:.6rem .7rem;border-bottom:1px solid var(--line);text-align:left}th{font:700 .9rem var(--d)}
+.sc{overflow-x:auto}
+.band{background:var(--bb);color:var(--bf)}
+.ln{paint-order:stroke}svg use{overflow:visible}
+.caps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1rem;font-size:.95rem}
+.caps div{border-top:3px solid currentColor;padding-top:.5rem}.caps b{font-family:var(--d);display:block}
+.ht td{text-align:center;font:700 .95rem var(--d);width:12%;border:3px solid var(--paper);color:#16222B}
+.ht td small{display:block;font-weight:500;font-size:.75rem}.ht th{text-align:center}
+.calc{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin:1rem 0;font-family:var(--d);font-weight:700}
+select{font:inherit;padding:.5rem .7rem;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:4px}
+#res{font:600 1.1rem var(--d);padding:.8rem 1rem;background:var(--hi);color:#16222B;margin:0;max-width:none}
+.rows{border-top:2px solid var(--ink)}.rows div{display:grid;grid-template-columns:11rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}.rows b{font-family:var(--d);font-size:1.15rem}
+details{border-bottom:1px solid var(--line);padding:.8rem 0}summary{cursor:pointer;font:700 1.1rem var(--d)}summary:focus-visible{outline:3px solid var(--hi)}
+details p{margin:.6rem 0 0}
+footer{padding:2rem 1.25rem;text-align:center;color:var(--mute);font-size:.9rem}
+@media(max-width:800px){.hero,.two{grid-template-columns:1fr}.caps{grid-template-columns:1fr 1fr}.rows div{grid-template-columns:1fr;gap:.2rem}.w{padding:2.5rem 1.1rem}}
+#bar{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--neg);transform-origin:0 50%;transform:scaleX(0);z-index:9}
+html.js mark{background:linear-gradient(var(--hi),var(--hi)) 0 0/0 100% no-repeat;color:inherit;transition:background-size .7s .15s,color .2s .45s}html.js mark.on{background-size:100% 100%;color:#16222B}
+.mol{cursor:pointer;outline:none;transition:opacity .25s,transform .25s;transform-box:fill-box;transform-origin:center}.mol:hover,.mol:focus-visible,.mol.sel{transform:scale(1.07)}svg:has(.sel) .mol:not(.sel){opacity:.4}
+.ht td[data-e]{cursor:pointer;transition:transform .15s}.ht td[data-e]:hover{transform:scale(1.14);position:relative;z-index:1}.ht td.pk{outline:3px solid var(--neg);outline-offset:-3px}
+.rows div{transition:background .2s,padding .2s}.rows div:hover{background:var(--soft);padding-left:.8rem}
+.lab{background:var(--soft);padding:1.2rem;margin-top:2rem;border-top:4px solid var(--ink)}#sl{width:100%;accent-color:var(--neg);height:2rem}#ca,#cb{stroke:currentColor;stroke-width:3;transition:fill .2s}
+@media(prefers-reduced-motion:no-preference){#hw{animation:fl 7s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-10px) rotate(-3deg)}}}
+@media print{nav{display:none}.w{padding:1.2rem 0}section{break-inside:avoid}.band{background:none;color:#000;border-top:2px solid #000}body{font-size:10.5pt}}
+</style><script>document.documentElement.className="js"</script></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="H"><circle r="17" class="aH"/><text class="th" text-anchor="middle" y="6" font-size="17">H</text></g>
+<g id="O"><circle r="24" class="aO"/><text class="tw" text-anchor="middle" y="7" font-size="20">O</text></g>
+<g id="C"><circle r="24" class="aC"/><text class="tw" text-anchor="middle" y="7" font-size="20">C</text></g>
+<g id="N"><circle r="24" class="aN"/><text class="tw" text-anchor="middle" y="7" font-size="20">N</text></g>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs></svg>
+
+<div id="bar"></div><nav aria-label="Themen"><a href="#t1">1 Bindung</a><a href="#t2">2 Raumbau</a><a href="#t3">3 Polar / unpolar</a><a href="#t4">4 Dipol</a><a href="#t5">5 EN-Werte</a><a href="#t6">6 H-Brücken</a><a href="#test">Selbsttest</a></nav>
+
+<header class="w hero">
+<div><h1>Moleküle, Polarität und warum Wasser tropft</h1>
+<p>Sechs Themen für deine Chemiearbeit. Alles, was du wissen musst, mit Bildern zum Merken. Das Wasser-Molekül rechts begleitet dich durch den ganzen Zettel.</p></div>
+<svg id="hw" viewBox="0 0 320 300" role="img" aria-label="Wassermolekül mit Teilladungen">
+<line class="ln" x1="160" y1="105" x2="75" y2="190"/><line class="ln" x1="160" y1="105" x2="245" y2="190"/>
+<use href="#O" x="160" y="105" transform="translate(160 105) scale(1.7) translate(-160 -105)"/>
+<use href="#H" x="75" y="190" transform="translate(75 190) scale(1.5) translate(-75 -190)"/>
+<use href="#H" x="245" y="190" transform="translate(245 190) scale(1.5) translate(-245 -190)"/>
+<text class="n" x="160" y="40" text-anchor="middle" font-size="34">δ−</text>
+<text class="p" x="50" y="245" text-anchor="middle" font-size="34">δ+</text><text class="p" x="270" y="245" text-anchor="middle" font-size="34">δ+</text>
+<line x1="160" y1="285" x2="160" y2="255" stroke="currentColor" stroke-width="5" marker-end="url(#ar)"/>
+</svg></header>
+
+<section id="t1" class="w" style="border-top:2px solid var(--ink)">
+<div class="two"><div>
+<h2>1 · Wie Moleküle entstehen</h2>
+<p>Atome wollen volle Außenschalen: <mark>Edelgaskonfiguration</mark> (Oktett, bei H das Duett). Nichtmetall-Atome erreichen das, indem sie Elektronen <b>teilen</b>. Das geteilte Paar gehört beiden Kernen und hält sie zusammen: die <mark>Elektronenpaarbindung</mark> (Atombindung).</p>
+<div class="kasten"><b>Merke:</b> Bindung zwischen Nichtmetallen = Elektronenpaar. Die Zahl der Bindungen eines Atoms nennt man Bindigkeit.</div></div>
+<svg viewBox="0 0 320 220" role="img" aria-label="Zwei Wasserstoffatome teilen ein Elektronenpaar">
+<circle cx="120" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="200" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="3"/>
+<circle cx="120" cy="100" r="7" fill="var(--pos)"/><circle cx="200" cy="100" r="7" fill="var(--pos)"/>
+<circle cx="154" cy="88" r="7" fill="var(--neg)"/><circle cx="166" cy="112" r="7" fill="var(--neg)"/>
+<text x="88" y="100" text-anchor="middle" font-size="13" dy="-14">Kern</text><text x="232" y="100" text-anchor="middle" font-size="13" dy="-14">Kern</text><text x="88" y="100" text-anchor="middle" font-size="13" dy="4">(+)</text><text x="232" y="100" text-anchor="middle" font-size="13" dy="4">(+)</text>
+<text x="160" y="205" text-anchor="middle" font-size="16">H–H: ein bindendes Elektronenpaar</text></svg></div>
+<div class="sc"><table><tr><th>Atom</th><th>Außenelektronen</th><th>Bindigkeit</th><th>Beispiel</th></tr>
+<tr><td>H</td><td>1</td><td>1</td><td>H–H</td></tr><tr><td>O</td><td>6</td><td>2</td><td>H–O–H, O=C=O</td></tr>
+<tr><td>N</td><td>5</td><td>3</td><td>NH₃, N≡N</td></tr><tr><td>C</td><td>4</td><td>4</td><td>CH₄</td></tr><tr><td>F, Cl, Br, I</td><td>7</td><td>1</td><td>H–Cl</td></tr></table></div>
+<p style="margin-top:1rem">Ein Strich = ein Paar. <b>Doppelbindung</b> (O=C=O) sind zwei, <b>Dreifachbindung</b> (N≡N) drei gemeinsame Paare. Paare, die nur an einem Atom sitzen, heißen <b>freie Elektronenpaare</b>.</p>
+</section>
+
+<section id="t2" class="w" style="background:var(--soft);max-width:none"><div style="max-width:1080px;margin:0 auto">
+<h2>2 · Der Raumbau: Elektronenpaare gehen sich aus dem Weg</h2>
+<p>Alle Elektronenpaare um ein Zentralatom (bindende <i>und</i> freie) stoßen sich ab und gehen auf maximalen Abstand. Das ist das <mark>EPA-Modell</mark>. Freie Paare brauchen mehr Platz und drücken den Winkel zusammen.</p>
+<svg viewBox="0 0 880 250" role="img" aria-label="Methan tetraedrisch, Ammoniak pyramidal, Wasser gewinkelt, Kohlenstoffdioxid linear">
+<g class="mol" tabindex="0" role="button" aria-label="CH4"><line class="ln" x1="110" y1="95" x2="110" y2="30"/><line class="ln" x1="110" y1="95" x2="50" y2="155"/><line class="ln" x1="110" y1="95" x2="170" y2="155"/><line class="ln" stroke-dasharray="2 9" x1="110" y1="95" x2="110" y2="170"/>
+<use href="#C" x="110" y="95"/><use href="#H" x="110" y="30"/><use href="#H" x="50" y="155"/><use href="#H" x="170" y="155"/><use href="#H" x="110" y="170"/>
+<text x="110" y="222" text-anchor="middle" font-size="18">CH₄ · Tetraeder</text><text x="110" y="244" text-anchor="middle" font-size="15">109,5°</text></g>
+<g class="mol" tabindex="0" role="button" aria-label="NH3"><line class="ln" x1="330" y1="95" x2="275" y2="155"/><line class="ln" x1="330" y1="95" x2="385" y2="155"/><line class="ln" x1="330" y1="95" x2="330" y2="175"/>
+<use href="#N" x="330" y="95"/><use href="#H" x="275" y="155"/><use href="#H" x="385" y="155"/><use href="#H" x="330" y="175"/>
+<circle cx="322" cy="52" r="5" fill="currentColor"/><circle cx="338" cy="52" r="5" fill="currentColor"/>
+<text x="330" y="222" text-anchor="middle" font-size="18">NH₃ · Pyramide</text><text x="330" y="244" text-anchor="middle" font-size="15">ca. 107°, 1 freies Paar</text></g>
+<g class="mol" tabindex="0" role="button" aria-label="H2O"><line class="ln" x1="550" y1="95" x2="495" y2="155"/><line class="ln" x1="550" y1="95" x2="605" y2="155"/>
+<use href="#O" x="550" y="95"/><use href="#H" x="495" y="155"/><use href="#H" x="605" y="155"/>
+<circle cx="527" cy="57" r="5" fill="currentColor"/><circle cx="541" cy="52" r="5" fill="currentColor"/><circle cx="559" cy="52" r="5" fill="currentColor"/><circle cx="573" cy="57" r="5" fill="currentColor"/>
+<text x="550" y="222" text-anchor="middle" font-size="18">H₂O · gewinkelt</text><text x="550" y="244" text-anchor="middle" font-size="15">ca. 104,5°, 2 freie Paare</text></g>
+<g class="mol" tabindex="0" role="button" aria-label="CO2"><line class="ln" x1="700" y1="115" x2="840" y2="115"/><use href="#O" x="700" y="115"/><use href="#C" x="770" y="115"/><use href="#O" x="840" y="115"/>
+<text x="770" y="222" text-anchor="middle" font-size="18">CO₂ · linear</text><text x="770" y="244" text-anchor="middle" font-size="15">180°, Doppelbindungen</text></g></svg>
+<p id="info" class="kasten" style="margin-top:1rem"><b>Tipp:</b> Tippe ein Molekül an, dann siehst du Paare, Form und Polarität.</p>
+<div class="kasten"><b>So gehst du vor:</b> Valenzelektronen zählen, Lewis-Formel zeichnen, Elektronenpaare um das Zentralatom zählen (Doppelbindung zählt wie eine Richtung), dann Form ablesen: 2 Richtungen linear, 3 trigonal-planar, 4 tetraedrisch (mit freien Paaren: pyramidal, gewinkelt).</div></div></section>
+
+<section id="t3" class="w">
+<h2>3 · Polare und unpolare Atombindung</h2>
+<p>Beide Atome ziehen am gemeinsamen Paar. Sind sie gleich stark, sitzt das Paar in der Mitte: <b>unpolar</b>. Zieht ein Atom stärker, rutscht das Paar zu ihm: <b>polar</b>. Zieht eins so stark, dass es das Paar ganz bekommt, entsteht ein Ion: <b>Ionenbindung</b>.</p>
+<svg viewBox="0 0 800 190" role="img" aria-label="Skala der Elektronegativitätsdifferenz">
+<rect x="40" y="50" width="96" height="40" fill="var(--soft)" stroke="currentColor" stroke-width="2"/><rect x="136" y="50" width="312" height="40" fill="var(--hi)" stroke="currentColor" stroke-width="2"/><rect x="448" y="50" width="312" height="40" fill="var(--pos)" stroke="currentColor" stroke-width="2"/>
+<text x="88" y="40" text-anchor="middle" font-size="15">unpolar</text><text x="292" y="40" text-anchor="middle" font-size="15">polar</text><text x="604" y="40" text-anchor="middle" font-size="15">Ionenbindung</text>
+<text x="40" y="115" font-size="14">0</text><text x="136" y="115" text-anchor="middle" font-size="14">0,4</text><text x="448" y="115" text-anchor="middle" font-size="14">1,7</text><text x="760" y="115" text-anchor="end" font-size="14">3,3 = ΔEN</text>
+<path d="M40 150l-8 14h16z M256 150l-8 14h16z M544 150l-8 14h16z" fill="var(--neg)"/>
+<text x="40" y="184" font-size="14">H–H (0)</text><text x="256" y="184" text-anchor="middle" font-size="14">H–Cl (0,9)</text><text x="544" y="184" text-anchor="middle" font-size="14">Na–Cl (2,1)</text></svg>
+<div class="lab"><h3>Zieh am Elektronenpaar</h3><p>Stell die Differenz der EN-Werte ein. B zieht stärker als A.</p>
+<svg viewBox="0 0 600 170" role="img" aria-label="Elektronenpaar zwischen Atom A und Atom B"><circle id="ca" cx="120" cy="100" r="58"/><circle id="cb" cx="480" cy="100" r="58"/><text x="120" y="110" text-anchor="middle" font-size="28">A</text><text x="480" y="110" text-anchor="middle" font-size="28">B</text><circle id="p1" cy="100" r="9" fill="var(--neg)"/><circle id="p2" cy="100" r="9" fill="var(--neg)"/><text id="ta" x="120" y="28" text-anchor="middle" font-size="30" class="p"></text><text id="tb" x="480" y="28" text-anchor="middle" font-size="30" class="n"></text></svg>
+<input id="sl" type="range" min="0" max="33" value="9" aria-label="Differenz der Elektronegativität"><p id="tl" style="margin:.5rem 0 0;font-family:var(--d);font-weight:700"></p></div>
+<div class="rows" style="margin-top:1.5rem">
+<div><b>ΔEN &lt; 0,4</b><span>Unpolar. Gleiche Atome (H₂, Cl₂, O₂) und C–H.</span></div>
+<div><b>0,4 bis 1,7</b><span>Polar. Das Paar liegt näher am EN-stärkeren Atom, das bekommt δ−, das andere δ+. Beispiele: H–Cl, O–H, C=O.</span></div>
+<div><b>über 1,7</b><span>Ionenbindung. Elektronen wandern ganz über (Metall + Nichtmetall).</span></div></div>
+<p style="margin-top:1rem"><small>Die Grenzwerte sind Richtwerte. Frag, welche dein Buch nutzt.</small></p>
+</section>
+
+<section id="t4" class="w band" style="max-width:none"><div style="max-width:1080px;margin:0 auto;padding:0">
+<h2>4 · Was ist ein Dipol?</h2>
+<p>Ein <mark>Dipol</mark> hat zwei getrennte Ladungsschwerpunkte, einen positiven (δ+) und einen negativen (δ−). Die Teilladungen sind kleiner als eine ganze Ladung, darum „δ“. Ein Molekül ist nur dann ein Dipol-Molekül, wenn <b>beide Bedingungen</b> stimmen:</p>
+<p>① mindestens eine polare Bindung &nbsp; ② unsymmetrischer Bau, die Schwerpunkte fallen <i>nicht</i> zusammen.</p>
+<svg viewBox="0 0 820 270" role="img" aria-label="Wasser ist Dipol, Kohlenstoffdioxid nicht">
+<g><line class="ln" x1="200" y1="90" x2="140" y2="160"/><line class="ln" x1="200" y1="90" x2="260" y2="160"/>
+<use href="#O" x="200" y="90"/><use href="#H" x="140" y="160"/><use href="#H" x="260" y="160"/>
+<text x="200" y="40" text-anchor="middle" font-size="22" fill="#FF9B80">δ−</text><text x="112" y="205" font-size="22" fill="#9DBEFF">δ+</text><text x="258" y="205" font-size="22" fill="#9DBEFF">δ+</text>
+<line x1="200" y1="225" x2="200" y2="170" stroke="currentColor" stroke-width="5" marker-end="url(#ar)"/>
+<text x="200" y="260" text-anchor="middle" font-size="17">H₂O: Dipol</text></g>
+<g><use href="#O" x="520" y="110"/><use href="#C" x="620" y="110"/><use href="#O" x="720" y="110"/>
+<line class="ln" x1="544" y1="110" x2="596" y2="110"/><line class="ln" x1="644" y1="110" x2="696" y2="110"/>
+<line x1="622" y1="160" x2="560" y2="160" stroke="currentColor" stroke-width="4" marker-end="url(#ar)"/><line x1="618" y1="160" x2="680" y2="160" stroke="currentColor" stroke-width="4" marker-end="url(#ar)"/>
+<text x="620" y="205" text-anchor="middle" font-size="16">gleich stark, entgegengesetzt</text>
+<text x="620" y="260" text-anchor="middle" font-size="17">CO₂: kein Dipol</text></g></svg>
+<div class="caps"><div><b>Dipol</b>H₂O, NH₃, HCl</div><div><b>Kein Dipol</b>CO₂, CH₄, H₂, O₂</div><div><b>Warum CO₂ nicht?</b>Linear: die Wirkungen heben sich auf.</div><div><b>Folge</b>Dipole ziehen sich an und lösen sich in Wasser.</div></div></div></section>
+
+<section id="t5" class="w">
+<h2>5 · Elektronegativität (EN)</h2>
+<p>Die EN sagt, wie stark ein Atom in einer Bindung am Elektronenpaar zieht. Je gelber das Feld, desto höher der Wert. Klick zwei Felder an, unten siehst du die Differenz. <b>Fluor</b> führt mit 4,0.</p>
+<div class="sc"><table class="ht" id="pse"></table></div>
+<div class="two" style="margin-top:1.5rem"><div class="kasten" style="margin:0"><b>In der Periode (→):</b> EN steigt. Mehr Protonen im Kern ziehen die gleiche Schale stärker an, der Radius sinkt.</div>
+<div class="kasten" style="margin:0"><b>In der Hauptgruppe (↓):</b> EN sinkt. Mehr Schalen, der Kern ist weiter weg und wird stärker abgeschirmt.</div></div>
+<h3 style="margin-top:2rem">Differenz selbst rechnen</h3>
+<div class="calc"><select id="a" aria-label="Atom 1"></select> <span>und</span> <select id="b" aria-label="Atom 2"></select></div>
+<p id="res"></p>
+<p><small>Werte nach Pauling. Dein Buch kann leicht abweichen.</small></p>
+</section>
+
+<section id="t6" class="w" style="background:var(--soft);max-width:none"><div style="max-width:1080px;margin:0 auto">
+<h2>6 · Wasserstoffbrücken und Oberflächenspannung</h2>
+<div class="two"><div>
+<p>Ein H-Atom, das an <b>F, O oder N</b> gebunden ist, trägt ein starkes δ+. Es zieht ein freies Elektronenpaar von F, O oder N eines <i>Nachbar</i>moleküls an. Das ist die <mark>Wasserstoffbrückenbindung</mark>: eine Anziehung zwischen Molekülen, kein Bruch innerhalb des Moleküls.</p>
+<p>Sie ist viel schwächer als die O–H-Atombindung (grob 20 statt 460 kJ/mol), aber es sind unzählige. Darum siedet Wasser bei 100 °C, das ähnlich gebaute H₂S schon bei −60 °C.</p></div>
+<svg viewBox="0 0 560 285" role="img" aria-label="Drei Wassermoleküle verbunden durch Wasserstoffbrücken">
+<line class="ln" x1="90" y1="150" x2="150" y2="115"/><line class="ln" x1="90" y1="150" x2="60" y2="85"/>
+<use href="#O" x="90" y="150"/><use href="#H" x="150" y="115"/><use href="#H" x="60" y="85"/>
+<line class="dash" x1="172" y1="112" x2="258" y2="112"/>
+<line class="ln" x1="285" y1="112" x2="335" y2="165"/><line class="ln" x1="285" y1="112" x2="320" y2="50"/>
+<use href="#O" x="285" y="112"/><use href="#H" x="335" y="165"/><use href="#H" x="320" y="50"/>
+<line class="dash" x1="352" y1="175" x2="440" y2="195"/>
+<line class="ln" x1="465" y1="200" x2="520" y2="170"/><line class="ln" x1="465" y1="200" x2="490" y2="250"/>
+<use href="#O" x="465" y="200"/><use href="#H" x="520" y="170"/><use href="#H" x="490" y="248"/>
+<text x="215" y="95" text-anchor="middle" font-size="15">H-Brücke</text></svg></div>
+
+<h3 style="margin-top:3rem">Oberflächenspannung</h3>
+<div class="two"><svg viewBox="0 0 480 260" role="img" aria-label="Kräfte auf Moleküle im Inneren und an der Oberfläche">
+<rect x="10" y="90" width="460" height="160" fill="var(--pos)" opacity=".18"/><line x1="10" y1="90" x2="470" y2="90" stroke="currentColor" stroke-width="5"/>
+<circle cx="130" cy="170" r="16" fill="var(--pos)"/><g stroke="currentColor" stroke-width="3.5" marker-end="url(#ar)"><line x1="130" y1="170" x2="130" y2="118"/><line x1="130" y1="170" x2="130" y2="222"/><line x1="130" y1="170" x2="78" y2="170"/><line x1="130" y1="170" x2="182" y2="170"/><line x1="130" y1="170" x2="95" y2="135"/><line x1="130" y1="170" x2="165" y2="205"/><line x1="130" y1="170" x2="165" y2="135"/><line x1="130" y1="170" x2="95" y2="205"/></g>
+<circle cx="350" cy="90" r="16" fill="var(--pos)"/><g stroke="currentColor" stroke-width="3.5" marker-end="url(#ar)"><line x1="350" y1="90" x2="350" y2="145"/><line x1="350" y1="90" x2="298" y2="90"/><line x1="350" y1="90" x2="402" y2="90"/><line x1="350" y1="90" x2="312" y2="128"/><line x1="350" y1="90" x2="388" y2="128"/></g>
+<text x="130" y="60" text-anchor="middle" font-size="15">innen: Zug in alle Richtungen</text><text x="350" y="40" text-anchor="middle" font-size="15">Oberfläche: Zug nur nach</text><text x="350" y="60" text-anchor="middle" font-size="15">innen und zur Seite</text></svg>
+<div><p>Innen heben sich die Kräfte auf. An der Oberfläche fehlt der Zug nach oben, die Moleküle werden nach innen und zusammen gezogen. Die Oberfläche wirkt wie eine <mark>gespannte Haut</mark>, und das Wasser macht sie so klein wie möglich: Tropfen werden rund.</p>
+<p><b>Beobachtungen:</b> Wasserläufer laufen auf dem Teich, eine Büroklammer schwimmt, ein Glas lässt sich über den Rand füllen. <b>Spülmittel</b> schwächt die Brücken an der Oberfläche, die Klammer sinkt.</p></div></div></div></section>
+
+<section id="test" class="w">
+<h2>Selbsttest</h2><p>Antworte im Kopf, dann klick auf die Frage.</p>
+<details><summary>Warum ist CO₂ unpolar, obwohl C=O polar ist?</summary><p>Das Molekül ist linear und symmetrisch. Die zwei gleich starken Bindungsdipole zeigen in entgegengesetzte Richtungen und heben sich auf.</p></details>
+<details><summary>Welche Form hat H₂O und warum nicht linear?</summary><p>Gewinkelt (ca. 104,5°). Um O sitzen vier Elektronenpaare, zwei davon frei. Sie drücken die bindenden Paare zusammen.</p></details>
+<details><summary>Bindungstyp zwischen C (2,5) und Cl (3,0)?</summary><p>ΔEN = 0,5, also polare Atombindung. Cl bekommt δ−, C bekommt δ+.</p></details>
+<details><summary>Wie ändert sich die EN in Periode 3 von Na nach Cl?</summary><p>Sie steigt (0,9 bis 3,0), weil die Kernladung wächst und der Atomradius sinkt.</p></details>
+<details><summary>Zwischen welchen Teilchen wirkt eine Wasserstoffbrücke?</summary><p>Zwischen dem δ+-H eines Moleküls (gebunden an F, O oder N) und dem freien Elektronenpaar von F, O oder N eines anderen Moleküls.</p></details>
+<details><summary>Warum bildet Wasser Tropfen?</summary><p>Die Oberflächenspannung zieht die Randmoleküle nach innen, so entsteht die kleinstmögliche Oberfläche.</p></details>
+</section>
+<footer>Viel Erfolg bei der Arbeit!</footer>
+<script>
+const P=[["I","II","III","IV","V","VI","VII"],[["H",2.2]],[["Li",1.0],["Be",1.5],["B",2.0],["C",2.5],["N",3.0],["O",3.5],["F",4.0]],[["Na",.9],["Mg",1.2],["Al",1.5],["Si",1.8],["P",2.1],["S",2.5],["Cl",3.0]],[["K",.8],["Ca",1.0],["Ga",1.6],["Ge",1.8],["As",2.0],["Se",2.4],["Br",2.8]],[["Rb",.8],["Sr",1.0],["In",1.7],["Sn",1.8],["Sb",1.9],["Te",2.1],["I",2.5]]];
+const t=document.getElementById("pse"),all={};
+let h="<tr><th></th>"+P[0].map(g=>"<th>"+g+"</th>").join("")+"</tr>";
+for(let r=1;r<P.length;r++){h+="<tr><th>"+r+"</th>";for(let c=0;c<7;c++){const e=P[r][r==1?(c==0?0:-1):c];
+if(!e||(r==1&&c>0)){h+="<td></td>";continue}
+all[e[0]]=e[1];h+=`<td data-e="${e[0]}" style="background:color-mix(in srgb,#FFD84A ${Math.round(e[1]/4*100)}%,var(--soft))">${e[0]}<small>${String(e[1]).replace(".",",").replace(/^(\d)$/,"$1,0")}</small></td>`}h+="</tr>"}
+t.innerHTML=h;
+const A=document.getElementById("a"),B=document.getElementById("b"),R=document.getElementById("res");
+Object.keys(all).forEach(k=>{A.add(new Option(k,k));B.add(new Option(k,k))});A.value="H";B.value="Cl";
+function go(){const x=A.value,y=B.value,d=Math.abs(all[x]-all[y]),s=d.toFixed(1).replace(".",",");
+const typ=d<.4?"unpolare Atombindung":d<=1.7?"polare Atombindung":"Ionenbindung";
+const n=all[x]>all[y]?x:y,p=n==x?y:x;
+R.textContent=`ΔEN = ${s} → ${typ}`+(d>=.4&&d<=1.7?`. δ− bei ${n}, δ+ bei ${p}.`:d>1.7?`. ${n} nimmt das Elektron auf.`:".")}
+A.onchange=B.onchange=go;go();
+const L=[...document.querySelectorAll('nav a')];
+document.querySelectorAll('section[id]').forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){L.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+s.id));const o=document.querySelector('nav a.on');if(o)o.scrollIntoView({inline:'center',block:'nearest'})}}),{rootMargin:'-40% 0px -55% 0px'}).observe(s));
+const sl=document.getElementById('sl');
+function tug(){const d=sl.value/10,f=d/3.3,ion=d>1.7,m=Math.round(f*100);p1.setAttribute('cx',300+f*180-11);p2.setAttribute('cx',300+f*180+11);
+ca.style.fill=`color-mix(in srgb,var(--pos) ${m}%,var(--paper))`;cb.style.fill=`color-mix(in srgb,var(--neg) ${m}%,var(--paper))`;
+ta.textContent=d<.4?'':ion?'+':'δ+';tb.textContent=d<.4?'':ion?'−':'δ−';
+tl.textContent=`ΔEN = ${d.toFixed(1).replace('.',',')}: `+(d<.4?'unpolar, das Paar sitzt in der Mitte.':ion?'Ionenbindung, das Paar gehört fast ganz B. Aus den Atomen werden Ionen.':'polar, das Paar rutscht zu B und B wird δ−.')}
+sl.oninput=tug;tug();
+const M=[["CH₄ · Methan","4 bindende Paare, 0 freie: Tetraeder, 109,5°. C–H ist fast unpolar (ΔEN 0,3) und das Molekül symmetrisch, also kein Dipol."],["NH₃ · Ammoniak","3 bindende + 1 freies Paar: Pyramide, ca. 107°. N–H ist polar (ΔEN 0,8), der Bau unsymmetrisch, also ein Dipol."],["H₂O · Wasser","2 bindende + 2 freie Paare: gewinkelt, ca. 104,5°. O–H ist polar (ΔEN 1,3), also ein starker Dipol mit H-Brücken."],["CO₂ · Kohlenstoffdioxid","2 Doppelbindungen, keine freien Paare: linear, 180°. C=O ist polar (ΔEN 1,0), aber symmetrisch, also kein Dipol."]];
+document.querySelectorAll('.mol').forEach((g,i)=>{const s=()=>{document.querySelectorAll('.mol').forEach(x=>x.classList.toggle('sel',x==g));info.innerHTML=`<b>${M[i][0]}:</b> ${M[i][1]}`};g.onclick=s;g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();s()}}});
+let fl=0;const pk=()=>document.querySelectorAll('.ht td[data-e]').forEach(c=>c.classList.toggle('pk',c.dataset.e==A.value||c.dataset.e==B.value));
+t.onclick=e=>{const c=e.target.closest('td[data-e]');if(!c)return;(fl?B:A).value=c.dataset.e;fl^=1;go();pk()};A.onchange=B.onchange=()=>{go();pk()};pk();
+const mo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');mo.unobserve(e.target)}}),{threshold:.5});document.querySelectorAll('mark').forEach(m=>mo.observe(m));
+const bar=document.getElementById('bar');addEventListener('scroll',()=>{bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`},{passive:true});
+</script></body></html>
