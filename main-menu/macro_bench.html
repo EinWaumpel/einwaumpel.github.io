@@ -3,75 +3,93 @@
 <title>Macro Bench</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=DM+Mono:wght@400;500&family=VT323&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#171310;--p:#201a15;--l:#372d24;--t:#efe3cc;--m:#9c8c75;--o:#ff8200;color-scheme:dark}
+@font-face{font-family:FlipHelv;src:url(https://cdn.flipper.net/helvb08.ttf)}
+:root{--bg:#0d0b09;--p:#1a1510;--l:#34291f;--t:#efe3cc;--m:#9c8c75;--o:#ff8200;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--t);font:15px/1.4 "Bricolage Grotesque",Georgia,serif;min-height:100vh}
-header{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;padding:1.1rem 1.6rem .9rem;border-bottom:1px solid var(--l);flex-wrap:wrap}
-h1{margin:0;font-size:2.4rem;font-weight:800;letter-spacing:-.04em;line-height:.9}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;padding:1rem 1.6rem .9rem;border-bottom:1px solid var(--l);flex-wrap:wrap}
+.brand{display:flex;align-items:flex-end;gap:.9rem}.brand img{height:40px;transition:transform .3s}.brand:hover img{transform:rotate(-6deg) scale(1.08)}
+h1{margin:0;font-size:2.3rem;font-weight:800;letter-spacing:-.04em;line-height:.9}
 h1 span{color:var(--o);display:inline-block;transform:skewX(-8deg);border-bottom:4px solid var(--o)}
-.lcd{background:var(--o);color:#1c0f00;font:22px/1 VT323,monospace;padding:.45rem .9rem;position:relative;min-width:260px;clip-path:polygon(0 0,100% 0,100% 100%,8px 100%,0 calc(100% - 8px))}
+.lcd{background:var(--o);color:#000;font:16px/1.25 FlipHelv,VT323,monospace;padding:.5rem .9rem;position:relative;min-width:270px;clip-path:polygon(0 0,100% 0,100% 100%,8px 100%,0 calc(100% - 8px))}
 .lcd::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0003 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#0001 0 1px,transparent 1px 3px);pointer-events:none}
-.lcd.warn{background:#e0573d}
-main{display:grid;grid-template-columns:240px minmax(0,1fr) 350px;min-height:calc(100vh - 84px)}
-aside,section{padding:1.1rem 1.2rem}
+.lcd.warn{background:#ff928b}
+main{display:grid;grid-template-columns:var(--lw,230px) minmax(0,1fr) var(--rw,340px);min-height:calc(100vh - 84px)}
+aside,section{padding:1.1rem 1.2rem}aside{position:relative}
+.rz{display:none;position:absolute;top:0;bottom:0;width:10px;cursor:col-resize;z-index:5;touch-action:none}
+.rz::after{content:"";position:absolute;left:4px;top:0;bottom:0;width:2px;background:transparent;transition:background .15s}
+.rz:hover::after,.rz.drag::after{background:var(--o)}
+#rzl{right:-5px}#rzr{left:-5px}
+.col .rz{top:4px;right:-12px;width:14px}.col .rz::after{left:6px}
+body.rzing{cursor:col-resize;user-select:none}
+@media(hover:hover) and (pointer:fine) and (min-width:981px){.rz{display:block}}
 #pal{border-right:1px solid var(--l)}#side{border-left:1px solid var(--l)}
-h3{margin:1.1rem 0 .3rem;font-size:1.05rem;font-weight:600;color:var(--g)}h3:first-child{margin-top:0}
-.cb{display:flex;justify-content:space-between;width:100%;text-align:left;background:linear-gradient(var(--g),var(--g)) no-repeat left/0 100%;border:0;border-bottom:1px solid var(--l);color:var(--t);padding:.38rem .4rem;font:500 .84rem "DM Mono",monospace;cursor:pointer;transition:background-size .22s,color .22s,padding .22s}
+h3{margin:1.1rem 0 .3rem;font-size:1.05rem;font-weight:600;color:var(--o)}h3:first-child{margin-top:0}
+.cb{display:flex;justify-content:space-between;width:100%;text-align:left;background:linear-gradient(var(--o),var(--o)) no-repeat left/0 100%;border:0;border-bottom:1px solid var(--l);color:var(--t);padding:.36rem .4rem;font:500 .83rem "DM Mono",monospace;cursor:pointer;transition:background-size .22s,color .22s,padding .22s}
 .cb small{color:var(--m);font-size:.72rem;transition:color .22s}
-.cb:hover{background-size:100% 100%;color:#1a1208;padding-left:.8rem}.cb:hover small{color:#1a1208}
-.pr{display:grid;grid-template-columns:1fr 3.2rem 2.6rem 3rem 2.2rem 1rem;gap:3px;margin:3px 0;align-items:center}
-.pr input{width:100%;min-width:0}.pr.bad input:first-child{border-color:#e0573d}
-input,select,textarea{background:#110d0a;border:1px solid var(--l);color:var(--t);font:.84rem "DM Mono",monospace;padding:.28rem .4rem;border-radius:3px;transition:border-color .15s,box-shadow .15s}
+.cb:hover{background-size:100% 100%;color:#000;padding-left:.8rem}.cb:hover small{color:#000}
+.pr{display:grid;grid-template-columns:1fr 3.1rem 2.5rem 2.9rem 2.1rem 1rem;gap:3px;margin:3px 0;align-items:center}
+.pr input{width:100%;min-width:0}.pr.bad input:first-child{border-color:#ff928b}
+input,select,textarea{background:#080604;border:1px solid var(--l);color:var(--t);font:.83rem "DM Mono",monospace;padding:.27rem .4rem;border-radius:3px;transition:border-color .15s,box-shadow .15s}
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--o);box-shadow:0 0 0 2px #ff820033}
 .x{background:none;border:0;color:var(--m);cursor:pointer;font-size:.9rem;transition:color .15s,transform .15s}.x:hover{color:var(--o);transform:scale(1.25)}
-.btn{background:none;border:1px solid var(--o);color:var(--o);padding:.34rem .8rem;font:600 .86rem "Bricolage Grotesque",Georgia,serif;cursor:pointer;transition:.15s}
-.btn:hover{background:var(--o);color:#1c0f00;transform:translateY(-2px);box-shadow:0 3px 0 #ff820055}.btn.f{background:var(--o);color:#1c0f00}.btn.f:hover{background:var(--t);border-color:var(--t)}
-.row{display:flex;align-items:center;gap:.55rem;padding:.38rem .5rem .38rem .3rem;border-left:4px solid var(--g);background:var(--p);margin:4px 0;transition:transform .18s,background .18s;animation:in .28s}
-.row:hover{transform:translateX(4px);background:#2b2219}.row.bad{box-shadow:inset 0 0 0 1px #e0573d}
-.row.drop{box-shadow:0 -3px 0 var(--o)}
+.btn{background:none;border:1px solid var(--o);color:var(--o);padding:.33rem .8rem;font:600 .86rem "Bricolage Grotesque",Georgia,serif;cursor:pointer;transition:.15s}
+.btn:hover{background:var(--o);color:#000;transform:translateY(-2px);box-shadow:0 3px 0 #ff820055}.btn.f{background:var(--o);color:#000}.btn.f:hover{background:var(--t);border-color:var(--t)}.btn:disabled{opacity:.35;pointer-events:none}
+#cols{display:flex;gap:14px;overflow-x:auto;padding:0 16px 1rem 0;align-items:flex-start}
+.col{flex:0 0 auto;position:relative;background:var(--p);border-top:4px solid var(--c);min-height:58vh;transition:box-shadow .2s,transform .2s;animation:in .3s}
+.col.on{box-shadow:0 0 0 1px var(--c),0 8px 0 -4px color-mix(in srgb,var(--c) 25%,transparent)}
+.ch{display:flex;align-items:center;gap:.4rem;padding:.5rem .6rem;border-bottom:1px solid var(--l)}
+.sw{width:22px;height:22px;border:0;background:var(--c);cursor:pointer;clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%);transition:transform .2s}.sw:hover{transform:rotate(90deg) scale(1.15)}
+.cn{flex:1;min-width:0;background:none;border-color:transparent;font:800 1.15rem "Bricolage Grotesque",Georgia,serif;color:var(--c)}.cn:hover{border-color:var(--l)}
+.body{padding:.3rem .5rem .8rem;min-height:40vh}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;padding:.38rem .4rem .38rem .3rem;border-left:4px solid var(--c);background:#221b14;margin:4px 0;transition:transform .18s,background .18s;animation:in .28s}
+.row:hover{transform:translateX(4px);background:#2c2218}.row.bad{box-shadow:inset 0 0 0 1px #ff928b}.row.drop{box-shadow:0 -3px 0 var(--c)}
 @keyframes in{from{opacity:0;transform:translateY(-8px)}}
-.row b{font:500 .84rem "DM Mono",monospace;color:var(--g);min-width:5.4rem}
+.row b{font:500 .82rem "DM Mono",monospace;color:var(--c);min-width:4.6rem}
 .grip{cursor:grab;color:var(--m);user-select:none}
 label{display:grid;gap:1px}label i{font-size:.64rem;color:var(--m);font-style:normal}
-.n{width:5.2rem}.k{width:7rem}.t{width:15rem;max-width:100%}
+.n{width:4.6rem}.k{width:5.8rem}.t{width:min(13rem,100%)}
 .acts{margin-left:auto;opacity:0;transition:opacity .15s;white-space:nowrap}.row:hover .acts{opacity:1}
-.empty{color:var(--m);max-width:30rem;margin-top:2rem;font-size:1.05rem}
-.bar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}
-#cv{width:100%;aspect-ratio:4/3;background:radial-gradient(#4a3c2d 1px,transparent 1.4px) 0 0/14px 14px,#120e0b;border:1px solid var(--l);display:block}
-#src{width:100%;height:260px;resize:vertical;line-height:1.5;white-space:pre;font-size:.8rem}
-.hint{color:var(--m);font-size:.84rem;margin:.3rem 0}
+.empty{color:var(--m);font-size:.95rem;padding:.6rem .5rem}
+.bar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.5rem 0}
+#cv{width:100%;aspect-ratio:4/3;background:radial-gradient(#4a3c2d 1px,transparent 1.4px) 0 0/14px 14px,#080604;border:1px solid var(--l);display:block}
+#src{width:100%;height:250px;resize:vertical;line-height:1.5;white-space:pre;font-size:.8rem}
+.hint{color:var(--m);font-size:.84rem;margin:.3rem 0}.hint a{color:var(--o)}
 input[type=range]{accent-color:var(--o);padding:0;flex:1}
 @media(max-width:980px){main{grid-template-columns:1fr}#pal,#side{border:0}}
 </style></head><body>
-<header><h1>Macro <span>Bench</span></h1><div class="lcd" id="lcd"></div></header>
+<header><div class="brand"><img src="https://cdn.flipper.net/orang_transparent.png" alt="" onerror="this.remove()"><h1>Macro <span>Bench</span></h1></div><div class="lcd" id="lcd"></div></header>
 <main>
-<aside id="pal"><div id="cmds"></div>
-<h3 style="--g:var(--o)">Parameters</h3><p class="hint">Changeable on the Flipper before a run. Use as <code>$name</code> in any number.</p>
-<div id="prm"></div><button class="btn" onclick="addP()">+ parameter</button></aside>
-<section><div class="bar"><button class="btn f" onclick="dl()">Download .macro</button><input id="fn" value="my_macro" size="14" aria-label="file name">
+<aside id="pal"><i class="rz" id="rzl" title="drag to resize"></i><div id="cmds"></div>
+<h3>Parameters</h3><p class="hint">Changeable on the Flipper before a run. Use as <code>$name</code> in any number.</p>
+<div id="prm"></div><button class="btn" onclick="addP()">+ parameter</button>
+<p class="hint" style="margin-top:2rem">Logo and colours: <a href="https://flipper.net/pages/downloads" target="_blank" rel="noopener">flipper.net/pages/downloads</a>. Unofficial tool.</p></aside>
+<section><div class="bar"><button class="btn f" onclick="dl()">Download .macro</button><input id="fn" value="my_macro" size="12" aria-label="file name">
 <button class="btn" onclick="cp()" id="cpb">Copy</button><label class="btn" style="display:inline">Import<input type="file" id="fi" accept=".macro,.txt" hidden></label>
-<button class="btn" onclick="load(T.jig)">Jiggler</button><button class="btn" onclick="load(T.farm)">Farm loop</button><button class="btn" onclick="rows=[];params=[];render();pr()">Clear</button></div>
-<div id="seq"></div></section>
-<aside id="side"><h3 style="--g:var(--o)">Pattern lab</h3>
+<button class="btn" id="addc" onclick="addC()">+ column</button><button class="btn" onclick="load(T.jig)">Jiggler</button><button class="btn" onclick="load(T.farm)">Farm loop</button><button class="btn" onclick="cols=[nc(0)];act=0;params=[];pr();render()">Clear</button></div>
+<p class="hint">Columns run at the same time. Each one starts together with the others and loops on its own. New commands go into the highlighted column.</p>
+<div id="cols"></div></section>
+<aside id="side"><i class="rz" id="rzr" title="drag to resize"></i><h3>Pattern lab</h3>
 <canvas id="cv" width="640" height="480"></canvas>
 <div class="bar"><select id="ps"></select><input type="range" id="pr" min="10" max="300" value="80"><span id="pv" class="hint">80px</span></div>
-<div class="bar"><button class="btn f" onclick="roll()">Re-roll</button><button class="btn" onclick="useP()">Add to macro</button></div>
-<p class="hint">Faint lines are earlier rolls. Every run on the Flipper picks a fresh path like these and ends where it started.</p>
-<h3 style="--g:var(--o)">Source</h3><textarea id="src" spellcheck="false"></textarea>
+<div class="bar"><span class="hint">drawn</span><input type="range" id="pc" min="1" max="100" value="100"><span id="pcv" class="hint">100%</span></div>
+<div class="bar"><button class="btn f" onclick="roll()">Re-roll</button><button class="btn" onclick="useP()">Add to column</button></div>
+<p class="hint">Every run on the Flipper draws a fresh path. At 100% drawn the cursor ends where it started; below that it stops part-way.</p>
+<h3>Source</h3><textarea id="src" spellcheck="false"></textarea>
 <p class="hint">Editable. Click outside to apply your changes.</p></aside>
 </main>
 <datalist id="keys"></datalist><datalist id="pars"></datalist>
 <script>
 const $=s=>document.querySelector(s),R=(a,b)=>a+Math.random()*(b-a),I=n=>Math.floor(Math.random()*n),
-esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'),nm=n=>(n||'t').replace(/\s+/g,'_').slice(0,12);
 const KEYS='CTRL SHIFT ALT GUI WIN ENTER ESC BACKSPACE TAB SPACE CAPSLOCK PRINTSCREEN INSERT DELETE HOME END PAGEUP PAGEDOWN UP DOWN LEFT RIGHT'.split(' '),
 PATS=['RANDOM','CIRCLE','ELLIPSE','FIGURE8','SPIRAL','LISSAJOUS','WANDER','ZIGZAG'],BT=['LEFT','RIGHT','MIDDLE'],
-G={Keys:'#e3b95b',Mouse:'#86b99b',Timing:'#d98a68',Flow:'#a3a9bd'},
+PAL=['#ffbee9','#a5f4bf','#98ceff','#fff493','#ff928b','#e1bba6'], /* Flipper app-tag colours */
 C={KEY:{g:'Keys',h:'tap',f:[['Key','k','a']]},KEYDOWN:{g:'Keys',h:'hold down',f:[['Key','k','w']]},KEYUP:{g:'Keys',h:'release',f:[['Key','k','w']]},
 HOLD:{g:'Keys',h:'hold for time',f:[['Key','k','w'],['min ms','n','1000'],['max ms','n','2000']]},TYPE:{g:'Keys',h:'type text',f:[['Text','t','hello']]},
 MOVE:{g:'Mouse',h:'glide',f:[['dx','n','50'],['dy','n','0'],['ms','n','150']]},MOVE_RAND:{g:'Mouse',h:'random nudge',f:[['± px','n','30']]},
 CLICK:{g:'Mouse',h:'click',f:[['Button','s','LEFT',BT],['times','n','1']]},MDOWN:{g:'Mouse',h:'press',f:[['Button','s','LEFT',BT]]},MUP:{g:'Mouse',h:'release',f:[['Button','s','LEFT',BT]]},
-SCROLL:{g:'Mouse',h:'wheel',f:[['notches','n','3']]},PATTERN:{g:'Mouse',h:'random shape',f:[['Shape','s','RANDOM',PATS],['radius','n','60'],['ms','n','1500']]},
+SCROLL:{g:'Mouse',h:'wheel',f:[['notches','n','3']]},PATTERN:{g:'Mouse',h:'random shape',f:[['Shape','s','RANDOM',PATS],['radius','n','60'],['ms','n','1500'],['% drawn','n','100']]},
 DELAY:{g:'Timing',h:'wait',f:[['min ms','n','1000'],['max ms','n','3000']]},JITTER:{g:'Timing',h:'blur timing %',f:[['%','n','15']]},
 LOOP:{g:'Flow',h:'repeat',f:[['times (0 = forever)','n','0']]},END:{g:'Flow',h:'close loop',f:[]},'#':{g:'Flow',h:'note',f:[['Note','t','']]}};
 const T={jig:`PARAM radius 70 10 300 5
@@ -85,90 +103,116 @@ END`,farm:`PARAM walk_min 1500 200 10000 100
 PARAM walk_max 3500 200 10000 100
 PARAM clicks 3 1 20 1
 PARAM pattern_radius 60 10 200 5
-JITTER 20
-LOOP
-  KEYDOWN w
-  DELAY $walk_min $walk_max
-  KEYUP w
-  CLICK LEFT $clicks
-  PATTERN RANDOM $pattern_radius 1600
-  KEY ctrl+a
-  DELAY 2000 6000
-END`};
-let rows=[],params=[];
+TRACK walk
+  LOOP
+    KEYDOWN w
+    DELAY $walk_min $walk_max
+    KEYUP w
+    DELAY 200 800
+  END
+TRACK mouse
+  JITTER 20
+  LOOP
+    PATTERN RANDOM $pattern_radius 1600
+    DELAY 500 2500
+  END
+TRACK clicker
+  LOOP
+    CLICK LEFT $clicks
+    DELAY 1500 4000
+  END`};
+const nc=(i,n)=>({n:n||'track'+(i+1),c:PAL[i%6],r:[]});
+let cols=[nc(0)],act=0,params=[];
 $('#keys').innerHTML=KEYS.map(k=>`<option value="${k.toLowerCase()}">`).join('');
 $('#ps').innerHTML=PATS.map(p=>`<option>${p}</option>`).join('');
-$('#cmds').innerHTML=['Keys','Mouse','Timing','Flow'].map(g=>`<h3 style="--g:${G[g]}">${g}</h3>`+Object.keys(C).filter(c=>C[c].g==g).map(c=>`<button class="cb" style="--g:${G[g]}" onclick="add('${c}')">${c}<small>${C[c].h}</small></button>`).join('')).join('');
+$('#cmds').innerHTML=['Keys','Mouse','Timing','Flow'].map(g=>`<h3>${g}</h3>`+Object.keys(C).filter(c=>C[c].g==g).map(c=>`<button class="cb" onclick="add('${c}')">${c}<small>${C[c].h}</small></button>`).join('')).join('');
 const num=v=>/^-?\d+$/.test(v)||(/^\$\w+$/.test(v)&&params.some(p=>'$'+p.n==v)),
-pv=v=>/^-?\d+$/.test(v)?+v:+(params.find(p=>'$'+p.n==v)||{d:0}).d;
+pv=v=>/^-?\d+$/.test(v)?+v:+(params.find(p=>'$'+p.n==v)||{d:0}).d,okn=n=>/^[A-Za-z_]\w{0,19}$/.test(n);
 function chk(r){const s=C[r.c],a=r.a;
  for(let j=0;j<s.f.length;j++)if(s.f[j][1]=='n'&&!num(a[j]))return s.f[j][0]+': number or $param expected';
- if(r.c=='PATTERN'){const x=pv(a[1]),y=pv(a[2]);if(x<2||x>400)return'radius must be 2-400';if(y<200||y>60000)return'duration must be 200-60000 ms'}
+ if(r.c=='PATTERN'){const x=pv(a[1]),y=pv(a[2]);if(x<2||x>400)return'radius must be 2-400';if(y<200||y>60000)return'duration must be 200-60000 ms';if(pv(a[3])<1||pv(a[3])>100)return'% drawn must be 1-100'}
  if(r.c=='JITTER'&&(pv(a[0])<0||pv(a[0])>90))return'jitter must be 0-90';
  if(r.c=='TYPE'&&(!a[0]||a[0].length>47))return'text must be 1-47 characters';
  if('KEY KEYDOWN KEYUP HOLD'.includes(r.c)&&!a[0].split('+').every(k=>KEYS.includes(k.toUpperCase())||/^f([1-9]|1[0-2])$/i.test(k)||k.length==1))return'unknown key';return''}
-function src(){let d=0;return[...params.map(p=>`PARAM ${p.n} ${p.d} ${p.min} ${p.max} ${p.step}`),...rows.map(r=>{if(r.c=='END')d=Math.max(0,d-1);const l='  '.repeat(d)+r.c+(r.a.length?' '+r.a.join(' '):'');if(r.c=='LOOP')d++;return l})].join('\n')+'\n'}
-function est(){let t=0,m=[1],k=1;rows.forEach(r=>{const n=j=>pv(r.a[j]),M=m.reduce((x,y)=>x*y,1);let c=0;
- if(r.c=='DELAY')c=(n(0)+Math.max(n(0),n(1)))/2;if(r.c=='HOLD')c=(n(1)+Math.max(n(1),n(2)))/2;if(r.c=='PATTERN')c=n(2);if(r.c=='MOVE')c=n(2);
+function src(){const o=params.map(p=>`PARAM ${p.n} ${p.d} ${p.min} ${p.max} ${p.step}`),m=cols.length>1;
+ cols.forEach(k=>{if(m)o.push('TRACK '+nm(k.n));let d=0;k.r.forEach(r=>{if(r.c=='END')d=Math.max(0,d-1);o.push('  '.repeat(d+m)+r.c+(r.a.length?' '+r.a.join(' '):''));if(r.c=='LOOP')d++})});return o.join('\n')+'\n'}
+function est(k){let t=0,m=[1];k.r.forEach(r=>{const n=j=>pv(r.a[j]),M=m.reduce((x,y)=>x*y,1);let c=0;
+ if(r.c=='DELAY')c=(n(0)+Math.max(n(0),n(1)))/2;if(r.c=='HOLD')c=(n(1)+Math.max(n(1),n(2)))/2;if(r.c=='PATTERN')c=n(2)*Math.min(100,Math.max(1,n(3)))/100;if(r.c=='MOVE')c=n(2);
  if(r.c=='CLICK')c=n(1)*180;if(r.c=='KEY')c=150;if(r.c=='TYPE')c=r.a[0].length*80;if(r.c=='SCROLL')c=Math.abs(n(0))*55;
  if(r.c=='LOOP')m.push(n(0)||1);if(r.c=='END'&&m.length>1)m.pop();t+=c*M});return t/1000}
-function sync(){const out=src();$('#src').value=out;let d=0,ok=true,bad=0;
- [...$('#seq').children].forEach((e,i)=>{const r=rows[i];if(!r)return;const m=chk(r);e.classList.toggle('bad',!!m);e.title=m;if(m)bad++});
- rows.forEach(r=>{if(r.c=='LOOP')d++;if(r.c=='END'&&--d<0)ok=false});if(d)ok=false;
- const pb=params.filter(p=>!/^[A-Za-z_]\w{0,19}$/.test(p.n)||+p.min>+p.max).length;
+function sync(){const out=src();$('#src').value=out;let ok=true,bad=0;
+ document.querySelectorAll('.row').forEach(e=>{const m=chk(cols[e.dataset.c].r[e.dataset.i]);e.classList.toggle('bad',!!m);e.title=m;if(m)bad++});
+ cols.forEach(k=>{let d=0;k.r.forEach(r=>{if(r.c=='LOOP')d++;if(r.c=='END'&&--d<0)ok=false});if(d)ok=false});
+ const pb=params.filter(p=>!okn(p.n)||+p.min>+p.max).length,n=cols.reduce((a,k)=>a+k.r.length,0);
  $('#lcd').classList.toggle('warn',!ok||bad||pb);
- $('#lcd').innerHTML=`LINES ${rows.length}  PARAMS ${params.length}<br>`+(!ok?'LOOP / END MISMATCH':bad||pb?`${bad+pb} PROBLEM(S)`:`~${est().toFixed(1)} s PER PASS`);
- $('#pars').innerHTML=params.map(p=>`<option value="$${p.n}">`).join('');
- try{localStorage.setItem('mb',out)}catch(e){}}
-function fld(f,i,j,v){const[l,t,d,o]=f;v=v??d;
- return`<label><i>${l}</i>`+(t=='s'?`<select onchange="U(${i},${j},this.value)">${o.map(x=>`<option${x==v?' selected':''}>${x}</option>`).join('')}</select>`:
- `<input class="${t}" value="${esc(v)}" ${t=='k'?'list=keys':t=='n'?'list=pars':''} oninput="U(${i},${j},this.value)">`)+'</label>'}
-function render(){let d=0;$('#seq').innerHTML=rows.map((r,i)=>{const s=C[r.c];if(r.c=='END')d=Math.max(0,d-1);
- const h=`<div class="row" data-i="${i}" style="--g:${G[s.g]};margin-left:${d*24}px"><span class="grip" title="drag to reorder">&#8942;&#8942;</span><b>${r.c}</b>${s.f.map((f,j)=>fld(f,i,j,r.a[j])).join('')}<span class="acts"><button class="x" title="duplicate" onclick="dup(${i})">&#10697;</button><button class="x" title="delete" onclick="del(${i})">&#10005;</button></span></div>`;
- if(r.c=='LOOP')d++;return h}).join('')||'<p class="empty">Nothing here yet. Pick commands on the left, or load the Jiggler. Rows run top to bottom; drag the dotted handle to reorder, and LOOP wraps everything until its END.</p>';sync()}
+ $('#lcd').innerHTML=`COLUMNS ${cols.length}  LINES ${n}  PARAMS ${params.length}<br>`+(!ok?'LOOP / END MISMATCH':bad||pb?`${bad+pb} PROBLEM(S)`:`~${Math.max(...cols.map(est)).toFixed(1)} s PER PASS`);
+ $('#pars').innerHTML=params.map(p=>`<option value="$${p.n}">`).join('');$('#addc').disabled=cols.length>=4;
+ try{localStorage.setItem('mb2',out)}catch(e){}}
+function fld(f,c,i,j,v){const[l,t,d,o]=f;v=v??d;
+ return`<label><i>${l}</i>`+(t=='s'?`<select onchange="U(${c},${i},${j},this.value)">${o.map(x=>`<option${x==v?' selected':''}>${x}</option>`).join('')}</select>`:
+ `<input class="${t}" value="${esc(v)}" ${t=='k'?'list=keys':t=='n'?'list=pars':''} oninput="U(${c},${i},${j},this.value)">`)+'</label>'}
+function render(){$('#cols').innerHTML=cols.map((k,c)=>{let d=0;return`<div class="col${c==act?' on':''}" data-c="${c}" style="--c:${k.c};width:${k.w||320}px" onclick="setAct(${c})"><i class="rz" data-c="${c}" title="drag to resize"></i><div class="ch"><button class="sw" title="change colour" onclick="cyc(${c})"></button><input class="cn" value="${esc(k.n)}" maxlength="12" oninput="cols[${c}].n=this.value;sync()"><button class="x" title="remove column" onclick="delC(${c})">&#10005;</button></div><div class="body" data-c="${c}">`+
+ (k.r.map((r,i)=>{const s=C[r.c];if(r.c=='END')d=Math.max(0,d-1);
+ const h=`<div class="row" data-c="${c}" data-i="${i}" style="margin-left:${d*18}px"><span class="grip" title="drag to reorder or move to another column">&#8942;&#8942;</span><b>${r.c}</b>${s.f.map((f,j)=>fld(f,c,i,j,r.a[j])).join('')}<span class="acts"><button class="x" title="duplicate" onclick="dup(${c},${i})">&#10697;</button><button class="x" title="delete" onclick="del(${c},${i})">&#10005;</button></span></div>`;
+ if(r.c=='LOOP')d++;return h}).join('')||'<p class="empty">Empty. Pick a command on the left.</p>')+'</div></div>'}).join('');sync()}
+/* edge dragging (mouse/pen only; handles are hidden on touch and stacked layouts) */
+function rzDrag(e,get,set,lo,hi){if(e.pointerType=='touch'||e.button)return;e.preventDefault();e.stopPropagation();const el=e.currentTarget,x0=e.clientX,w0=get();
+ el.setPointerCapture(e.pointerId);el.classList.add('drag');document.body.classList.add('rzing');
+ const mv=m=>set(Math.max(lo,Math.min(hi,w0+(m.clientX-x0)*(el.dataset.d||1)))),up=()=>{el.classList.remove('drag');document.body.classList.remove('rzing');el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up)};
+ el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up)}
+$('#rzl').onpointerdown=e=>rzDrag(e,()=>$('#pal').offsetWidth,w=>document.documentElement.style.setProperty('--lw',w+'px'),170,480);
+$('#rzr').dataset.d=-1;$('#rzr').onpointerdown=e=>rzDrag(e,()=>$('#side').offsetWidth,w=>document.documentElement.style.setProperty('--rw',w+'px'),240,640);
+$('#cols').addEventListener('pointerdown',e=>{const z=e.target.closest('.rz');if(!z)return;const k=cols[z.dataset.c],col=z.parentNode;
+ rzDrag({currentTarget:z,pointerType:e.pointerType,button:e.button,clientX:e.clientX,pointerId:e.pointerId,preventDefault:()=>e.preventDefault(),stopPropagation:()=>e.stopPropagation()},()=>col.offsetWidth,w=>{k.w=w;col.style.width=w+'px'},240,900)});
+const setAct=c=>{act=c;document.querySelectorAll('.col').forEach(e=>e.classList.toggle('on',+e.dataset.c==c))},
+cyc=c=>{cols[c].c=PAL[(PAL.indexOf(cols[c].c)+1)%6];render()},
+addC=()=>{if(cols.length<4){cols.push(nc(cols.length));act=cols.length-1;render()}},
+delC=c=>{if(cols.length>1){cols.splice(c,1);act=Math.min(act,cols.length-1);render()}else{cols[0].r=[];render()}};
 function pr(){$('#prm').innerHTML=params.map((p,i)=>`<div class="pr"><input value="${esc(p.n)}" title="name" oninput="P(${i},'n',this.value)"><input value="${p.d}" title="default" oninput="P(${i},'d',this.value)"><input value="${p.min}" title="min" oninput="P(${i},'min',this.value)"><input value="${p.max}" title="max" oninput="P(${i},'max',this.value)"><input value="${p.step}" title="step" oninput="P(${i},'step',this.value)"><button class="x" onclick="params.splice(${i},1);pr();sync()">&#10005;</button></div>`).join('')+(params.length?'<p class="hint">name, default, min, max, step</p>':'');sync()}
-const U=(i,j,v)=>{rows[i].a[j]=v;sync()},P=(i,k,v)=>{params[i][k]=v;$('#prm').children[i].classList.toggle('bad',!/^[A-Za-z_]\w{0,19}$/.test(params[i].n));sync()};
-function add(c,a){rows.push({c,a:a||C[c].f.map(f=>f[2])});render();const e=$('#seq').lastElementChild;e&&e.scrollIntoView({block:'nearest',behavior:'smooth'})}
-const del=i=>{rows.splice(i,1);render()},dup=i=>{rows.splice(i+1,0,{c:rows[i].c,a:[...rows[i].a]});render()},addP=()=>{params.push({n:'value'+(params.length+1),d:10,min:0,max:100,step:1});pr()};
-function load(t){params=[];rows=[];t.split(/\r?\n/).forEach(l=>{const m=l.trim();if(!m)return;const[w,...rest]=m.split(/\s+/),W=w.toUpperCase();
+const U=(c,i,j,v)=>{cols[c].r[i].a[j]=v;sync()},P=(i,k,v)=>{params[i][k]=v;$('#prm').children[i].classList.toggle('bad',!okn(params[i].n));sync()};
+function add(c,a){cols[act].r.push({c,a:a||C[c].f.map(f=>f[2])});render();const e=document.querySelector(`.col[data-c="${act}"] .row:last-of-type`);e&&e.scrollIntoView({block:'nearest',behavior:'smooth'})}
+const del=(c,i)=>{cols[c].r.splice(i,1);render()},dup=(c,i)=>{cols[c].r.splice(i+1,0,{c:cols[c].r[i].c,a:[...cols[c].r[i].a]});render()},addP=()=>{params.push({n:'value'+(params.length+1),d:10,min:0,max:100,step:1});pr()};
+function load(t){params=[];cols=[nc(0)];let k=cols[0];t.split(/\r?\n/).forEach(l=>{const m=l.trim();if(!m)return;const[w,...rest]=m.split(/\s+/),W=w.toUpperCase();
  if(W=='PARAM'){const[n,d,lo,hi,st]=rest;params.push({n:n||'p',d:d||0,min:lo||0,max:hi||100,step:st||1});return}
- if(/^(#|;|\/\/)/.test(m)||W=='REM'){rows.push({c:'#',a:[m.replace(/^(#|;|\/\/|REM)\s?/i,'')]});return}
+ if(W=='TRACK'){if(k.r.length&&cols.length<4){k=nc(cols.length);cols.push(k)}if(rest[0])k.n=rest[0];return}
+ if(/^(#|;|\/\/)/.test(m)||W=='REM'){k.r.push({c:'#',a:[m.replace(/^(#|;|\/\/|REM)\s?/i,'')]});return}
  const s=C[W];if(!s)return;const a=W=='TYPE'?[m.slice(w.length).trim()]:rest,o=[];
- s.f.forEach((f,j)=>{let v=a[j]??(j&&/^(DELAY|HOLD)$/.test(W)?o[j-1]:f[2]);if(f[1]=='s')v=f[3].find(x=>x==v.toUpperCase())||f[3].find(x=>x[0]==v[0].toUpperCase())||f[2];o[j]=v});rows.push({c:W,a:o})});pr();render()}
+ s.f.forEach((f,j)=>{let v=a[j]??(j&&/^(DELAY|HOLD)$/.test(W)?o[j-1]:f[2]);if(f[1]=='s')v=f[3].find(x=>x==v.toUpperCase())||f[3].find(x=>x[0]==v[0].toUpperCase())||f[2];o[j]=v});k.r.push({c:W,a:o})});act=0;pr();render()}
 $('#src').onchange=e=>load(e.target.value);
 $('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(load);$('#fn').value=f.name.replace(/\.\w+$/,'')};
 function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([src()],{type:'text/plain'}));a.download=($('#fn').value.replace(/[^\w .-]/g,'_')||'macro')+'.macro';a.click()}
 function cp(){const t=$('#src');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(()=>document.execCommand('copy')).finally(()=>{$('#cpb').textContent='Copied';setTimeout(()=>$('#cpb').textContent='Copy',1200)})}
-/* drag to reorder */
-let dragI=null,sq=$('#seq');
-sq.addEventListener('mousedown',e=>{if(e.target.classList.contains('grip'))e.target.parentNode.draggable=true});
-sq.addEventListener('dragstart',e=>{dragI=+e.target.dataset.i;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text','x')});
-sq.addEventListener('dragend',e=>{e.target.draggable=false;[...sq.children].forEach(c=>c.classList.remove('drop'))});
-sq.addEventListener('dragover',e=>{const r=e.target.closest('.row');if(r&&dragI!==null){e.preventDefault();[...sq.children].forEach(c=>c.classList.toggle('drop',c==r))}});
-sq.addEventListener('drop',e=>{const r=e.target.closest('.row');if(!r||dragI===null)return;e.preventDefault();const t=+r.dataset.i,x=rows.splice(dragI,1)[0];rows.splice(t,0,x);dragI=null;render()});
+/* drag rows: reorder, or move into another column */
+let dr=null,cc=$('#cols');
+cc.addEventListener('mousedown',e=>{if(e.target.classList.contains('grip'))e.target.parentNode.draggable=true});
+cc.addEventListener('dragstart',e=>{dr=[+e.target.dataset.c,+e.target.dataset.i];e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text','x')});
+cc.addEventListener('dragend',e=>{e.target.draggable=false;document.querySelectorAll('.drop').forEach(c=>c.classList.remove('drop'))});
+cc.addEventListener('dragover',e=>{if(!dr)return;const r=e.target.closest('.row'),b=e.target.closest('.body');if(!b)return;e.preventDefault();document.querySelectorAll('.drop').forEach(c=>c.classList.remove('drop'));r&&r.classList.add('drop')});
+cc.addEventListener('drop',e=>{const b=e.target.closest('.body');if(!b||!dr)return;e.preventDefault();const r=e.target.closest('.row'),tc=+b.dataset.c,x=cols[dr[0]].r.splice(dr[1],1)[0];
+ cols[tc].r.splice(r?+r.dataset.i:cols[tc].r.length,0,x);dr=null;render()});
 /* pattern lab: same maths as the Flipper app */
 function mk(id,Rr){const T=6.2832,r=Rr*R(.7,1.3),ry=r*R(.5,1),rot=R(0,T),c=Math.cos(rot),s=Math.sin(rot),dir=I(2)?1:-1,ph=R(0,T),tu=1+I(3),kz=3+I(4),w=R(-.7,.7);
  let la=1+I(4),lb=1+I(4);if(la==lb)lb++;const A=[0,1].map(()=>[0,1,2].map(()=>({a:r*R(.2,.55),p:R(0,T),k:1+I(5)})));
  if(id=='RANDOM')id=PATS[1+I(7)];
- const P=t=>{let x=0,y=0,th=dir*T*tu*t+ph,q;switch(id){
+ const Q=t=>{let x=0,y=0,th=dir*T*tu*t+ph,q;switch(id){
  case'CIRCLE':x=r*Math.cos(th);y=r*Math.sin(th);break;
  case'ELLIPSE':x=r*Math.cos(th);y=ry*Math.sin(th);break;
  case'FIGURE8':th=dir*T*t+ph;x=r*Math.sin(th);y=ry*Math.sin(2*th)/2;break;
  case'SPIRAL':q=r*Math.sin(Math.PI*t);x=q*Math.cos(th);y=q*Math.sin(th);break;
  case'LISSAJOUS':x=r*Math.sin(la*T*t+ph);y=ry*Math.sin(lb*T*t);break;
  case'WANDER':A[0].forEach(o=>x+=o.a*Math.sin(T*o.k*t+o.p));A[1].forEach(o=>y+=o.a*Math.sin(T*o.k*t+o.p));break;
- default:x=r*Math.sin(Math.PI*t);y=ry*.3*Math.sin(T*kz*t)}return[x*c-y*s,x*s+y*c]},o=P(0);
- return Array.from({length:161},(_,i)=>{const t=i/160,q=P(t+w*Math.sin(T*t)/T);return[q[0]-o[0],q[1]-o[1]]})}
-let hist=[],t0=0;
-function draw(p){const cv=$('#cv'),c=cv.getContext('2d'),W=cv.width,H=cv.height;c.clearRect(0,0,W,H);if(!hist[0])return;
- let a=1e9,b=-1e9,e=1e9,f=-1e9;hist[0].forEach(([x,y])=>{a=Math.min(a,x);b=Math.max(b,x);e=Math.min(e,y);f=Math.max(f,y)});
- const s=Math.min((W-90)/(b-a||1),(H-90)/(f-e||1)),ox=W/2-(a+b)/2*s,oy=H/2-(e+f)/2*s;c.lineJoin='round';
- for(let k=hist.length-1;k>=0;k--){const h=hist[k],n=k?160:Math.ceil(160*p);c.beginPath();for(let i=0;i<=n;i++)c[i?'lineTo':'moveTo'](ox+h[i][0]*s,oy+h[i][1]*s);
-  c.strokeStyle=k?`rgba(239,227,204,${.26/k})`:'#ff8200';c.lineWidth=k?1.5:3.5;c.stroke();
-  if(!k){c.fillStyle='#efe3cc';c.beginPath();c.arc(ox+h[n][0]*s,oy+h[n][1]*s,6,0,7);c.fill()}}
+ default:x=r*Math.sin(Math.PI*t);y=ry*.3*Math.sin(T*kz*t)}return[x*c-y*s,x*s+y*c]},o=Q(0);
+ return Array.from({length:161},(_,i)=>{const t=i/160,q=Q(t+w*Math.sin(T*t)/T);return[q[0]-o[0],q[1]-o[1]]})}
+let cur=null,t0=0;
+function draw(p){const cv=$('#cv'),c=cv.getContext('2d'),W=cv.width,H=cv.height;c.clearRect(0,0,W,H);if(!cur)return;
+ let a=1e9,b=-1e9,e=1e9,f=-1e9;cur.forEach(([x,y])=>{a=Math.min(a,x);b=Math.max(b,x);e=Math.min(e,y);f=Math.max(f,y)});
+ const s=Math.min((W-90)/(b-a||1),(H-90)/(f-e||1)),ox=W/2-(a+b)/2*s,oy=H/2-(e+f)/2*s,n=Math.ceil(160*p*$('#pc').value/100);
+ c.lineJoin='round';c.beginPath();for(let i=0;i<=n;i++)c[i?'lineTo':'moveTo'](ox+cur[i][0]*s,oy+cur[i][1]*s);
+ c.strokeStyle='#ff8200';c.lineWidth=3.5;c.stroke();
+ c.fillStyle='#efe3cc';c.beginPath();c.arc(ox+cur[n][0]*s,oy+cur[n][1]*s,6,0,7);c.fill();
  c.strokeStyle='#efe3cc';c.lineWidth=2;c.beginPath();c.arc(ox,oy,9,0,7);c.stroke()}
-function roll(){hist.unshift(mk($('#ps').value,+$('#pr').value));hist.length=Math.min(hist.length,6);t0=performance.now();(function f(){const p=Math.min(1,(performance.now()-t0)/1100);draw(p);if(p<1)requestAnimationFrame(f)})()}
-const useP=()=>add('PATTERN',[$('#ps').value,$('#pr').value,'1500']);
-$('#pr').oninput=e=>{$('#pv').textContent=e.target.value+'px'};$('#pr').onchange=roll;$('#ps').onchange=roll;
-let s0;try{s0=localStorage.getItem('mb')}catch(e){}load(s0||T.jig);roll();
+function roll(){cur=mk($('#ps').value,+$('#pr').value);t0=performance.now();(function f(){const p=Math.min(1,(performance.now()-t0)/1100);draw(p);if(p<1)requestAnimationFrame(f)})()}
+const useP=()=>add('PATTERN',[$('#ps').value,$('#pr').value,'1500',$('#pc').value]);
+$('#pr').oninput=e=>{$('#pv').textContent=e.target.value+'px'};$('#pc').oninput=e=>{$('#pcv').textContent=e.target.value+'%';draw(1)};$('#pr').onchange=roll;$('#ps').onchange=roll;
+let s0;try{s0=localStorage.getItem('mb2')}catch(e){}load(s0||T.farm);roll();
 </script></body></html>
