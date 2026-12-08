@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Macro Bench</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 12 12"%3E%3Crect x="-1" y="-1" width="12" height="12" rx="2" fill="%23ff8200"/%3E%3Cpath d="M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM1 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM8 1h1v1h-1zM1 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM8 2h1v1h-1zM1 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM1 5h1v1h-1zM8 5h1v1h-1zM1 6h1v1h-1zM8 6h1v1h-1zM1 7h1v1h-1zM8 7h1v1h-1zM2 8h1v1h-1zM7 8h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1z" fill="%23000"/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=DM+Mono:wght@400;500&family=VT323&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:FlipHelv;src:url(https://cdn.flipper.net/helvb08.ttf)}
@@ -14,7 +15,7 @@ h1 span{color:var(--o);display:inline-block;transform:skewX(-8deg);border-bottom
 .lcd{background:var(--o);color:#000;font:16px/1.25 FlipHelv,VT323,monospace;padding:.5rem .9rem;position:relative;min-width:270px;clip-path:polygon(0 0,100% 0,100% 100%,8px 100%,0 calc(100% - 8px))}
 .lcd::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0003 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#0001 0 1px,transparent 1px 3px);pointer-events:none}
 .lcd.warn{background:#ff928b}
-main{display:grid;grid-template-columns:var(--lw,230px) minmax(0,1fr) var(--rw,340px);min-height:calc(100vh - 84px)}
+main{display:grid;grid-template-columns:var(--lw,380px) minmax(0,1fr) var(--rw,340px);min-height:calc(100vh - 84px)}
 aside,section{padding:1.1rem 1.2rem}aside{position:relative}
 .rz{display:none;position:absolute;top:0;bottom:0;width:10px;cursor:col-resize;z-index:5;touch-action:none}
 .rz::after{content:"";position:absolute;left:4px;top:0;bottom:0;width:2px;background:transparent;transition:background .15s}
@@ -22,7 +23,7 @@ aside,section{padding:1.1rem 1.2rem}aside{position:relative}
 #rzl{right:-5px}#rzr{left:-5px}
 .col .rz{top:4px;right:-12px;width:14px}.col .rz::after{left:6px}
 body.rzing{cursor:col-resize;user-select:none}
-@media(hover:hover) and (pointer:fine) and (min-width:981px){.rz{display:block}}
+@media(hover:hover) and (pointer:fine) and (min-width:1200px){.rz{display:block}}
 #pal{border-right:1px solid var(--l)}#side{border-left:1px solid var(--l)}
 h3{margin:1.1rem 0 .3rem;font-size:1.05rem;font-weight:600;color:var(--o)}h3:first-child{margin-top:0}
 .cb{display:flex;justify-content:space-between;width:100%;text-align:left;background:linear-gradient(var(--o),var(--o)) no-repeat left/0 100%;border:0;border-bottom:1px solid var(--l);color:var(--t);padding:.36rem .4rem;font:500 .83rem "DM Mono",monospace;cursor:pointer;transition:background-size .22s,color .22s,padding .22s}
@@ -35,8 +36,8 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--o);box-shad
 .x{background:none;border:0;color:var(--m);cursor:pointer;font-size:.9rem;transition:color .15s,transform .15s}.x:hover{color:var(--o);transform:scale(1.25)}
 .btn{background:none;border:1px solid var(--o);color:var(--o);padding:.33rem .8rem;font:600 .86rem "Bricolage Grotesque",Georgia,serif;cursor:pointer;transition:.15s}
 .btn:hover{background:var(--o);color:#000;transform:translateY(-2px);box-shadow:0 3px 0 #ff820055}.btn.f{background:var(--o);color:#000}.btn.f:hover{background:var(--t);border-color:var(--t)}.btn:disabled{opacity:.35;pointer-events:none}
-#cols{display:flex;gap:14px;overflow-x:auto;padding:0 16px 1rem 0;align-items:flex-start}
-.col{flex:0 0 auto;position:relative;background:var(--p);border-top:4px solid var(--c);min-height:58vh;transition:box-shadow .2s,transform .2s;animation:in .3s}
+#cols{display:flex;gap:14px;overflow-x:auto;padding:4px 16px 1rem 4px;align-items:flex-start}
+.col{flex:0 0 auto;min-width:280px;position:relative;background:var(--p);border-top:4px solid var(--c);min-height:58vh;transition:box-shadow .2s,transform .2s;animation:in .3s}
 .col.on{box-shadow:0 0 0 1px var(--c),0 8px 0 -4px color-mix(in srgb,var(--c) 25%,transparent)}
 .ch{display:flex;align-items:center;gap:.4rem;padding:.5rem .6rem;border-bottom:1px solid var(--l)}
 .sw{width:22px;height:22px;border:0;background:var(--c);cursor:pointer;clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%);transition:transform .2s}.sw:hover{transform:rotate(90deg) scale(1.15)}
@@ -56,27 +57,36 @@ label{display:grid;gap:1px}label i{font-size:.64rem;color:var(--m);font-style:no
 #src{width:100%;height:250px;resize:vertical;line-height:1.5;white-space:pre;font-size:.8rem}
 .hint{color:var(--m);font-size:.84rem;margin:.3rem 0}.hint a{color:var(--o)}
 input[type=range]{accent-color:var(--o);padding:0;flex:1}
-@media(max-width:980px){main{grid-template-columns:1fr}#pal,#side{border:0}}
+@media(max-width:1199px){main{grid-template-columns:1fr}#pal,#side{border:0}}
+.cb{cursor:grab}.cb:active{cursor:grabbing}
+.body.drop{box-shadow:inset 0 -3px 0 var(--c)}
+.row.end{padding-top:.12rem;padding-bottom:.12rem;background:#17120d;border-left-style:dashed}.row.end b{opacity:.8}.row.lp{background:#2a2016}
+.row input,.row select{max-width:100%}
+.ex{display:block;width:100%;text-align:left;background:linear-gradient(#ffffff0f,#ffffff0f) no-repeat left/0 100%;border:1px solid var(--l);border-left:3px solid var(--o);color:var(--t);padding:.45rem .6rem;margin:5px 0;cursor:pointer;font:inherit;transition:background-size .25s,transform .2s}
+.ex:hover{background-size:100% 100%;transform:translateX(3px)}.ex b{display:block;font-weight:600}.ex small{color:var(--m);font-size:.78rem}
+.chips{display:flex;gap:4px;flex-wrap:wrap;min-height:1.7rem;margin:.4rem 0}.chips b{font:500 .78rem "DM Mono",monospace;color:#000;padding:.1rem .45rem;animation:in .2s}
+#vs div{font:.78rem "DM Mono",monospace;padding:.15rem .4rem;border-left:3px solid var(--c);margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style></head><body>
 <header><div class="brand"><img src="https://cdn.flipper.net/orang_transparent.png" alt="" onerror="this.remove()"><h1>Macro <span>Bench</span></h1></div><div class="lcd" id="lcd"></div></header>
 <main>
 <aside id="pal"><i class="rz" id="rzl" title="drag to resize"></i><div id="cmds"></div>
 <h3>Parameters</h3><p class="hint">Changeable on the Flipper before a run. Use as <code>$name</code> in any number.</p>
 <div id="prm"></div><button class="btn" onclick="addP()">+ parameter</button>
+<h3>Examples</h3><div id="ex"></div>
 <p class="hint" style="margin-top:2rem">Logo and colours: <a href="https://flipper.net/pages/downloads" target="_blank" rel="noopener">flipper.net/pages/downloads</a>. Unofficial tool.</p></aside>
 <section><div class="bar"><button class="btn f" onclick="dl()">Download .macro</button><input id="fn" value="my_macro" size="12" aria-label="file name">
 <button class="btn" onclick="cp()" id="cpb">Copy</button><label class="btn" style="display:inline">Import<input type="file" id="fi" accept=".macro,.txt" hidden></label>
-<button class="btn" id="addc" onclick="addC()">+ column</button><button class="btn" onclick="load(T.jig)">Jiggler</button><button class="btn" onclick="load(T.farm)">Farm loop</button><button class="btn" onclick="cols=[nc(0)];act=0;params=[];pr();render()">Clear</button></div>
-<p class="hint">Columns run at the same time. Each one starts together with the others and loops on its own. New commands go into the highlighted column.</p>
+<button class="btn" id="addc" onclick="addC()">+ column</button><button class="btn" onclick="load('')">Clear</button></div>
+<p class="hint">Columns run at the same time. Each one starts together with the others and loops on its own. Click a command, or drag it into a column. Clicking adds to the highlighted column.</p>
 <div id="cols"></div></section>
-<aside id="side"><i class="rz" id="rzr" title="drag to resize"></i><h3>Pattern lab</h3>
+<aside id="side"><i class="rz" id="rzr" title="drag to resize"></i><h3>Script visualizer</h3>
 <canvas id="cv" width="640" height="480"></canvas>
-<div class="bar"><select id="ps"></select><input type="range" id="pr" min="10" max="300" value="80"><span id="pv" class="hint">80px</span></div>
-<div class="bar"><span class="hint">drawn</span><input type="range" id="pc" min="1" max="100" value="100"><span id="pcv" class="hint">100%</span></div>
-<div class="bar"><button class="btn f" onclick="roll()">Re-roll</button><button class="btn" onclick="useP()">Add to column</button></div>
-<p class="hint">Every run on the Flipper draws a fresh path. At 100% drawn the cursor ends where it started; below that it stops part-way.</p>
+<div id="vk" class="chips"></div>
+<div class="bar"><button class="btn f" onclick="vRun()">Simulate</button><button class="btn" onclick="vStop()">Stop</button><select id="vsp"><option value="1">1x</option><option value="5" selected>5x</option><option value="20">20x</option><option value="60">60x</option></select><span id="vt" class="hint">0.0 s</span></div>
+<div id="vs"></div>
+<p class="hint">Plays every column at once with random timing, like the Flipper. Lines take the colour of the column that moved the cursor; rings are clicks. Parameters use their default values.</p>
 <h3>Source</h3><textarea id="src" spellcheck="false"></textarea>
-<p class="hint">Editable. Click outside to apply your changes.</p></aside>
+<p class="hint">Editable. The columns update as you type.</p></aside>
 </main>
 <datalist id="keys"></datalist><datalist id="pars"></datalist>
 <script>
@@ -122,10 +132,9 @@ TRACK clicker
     DELAY 1500 4000
   END`};
 const nc=(i,n)=>({n:n||'track'+(i+1),c:PAL[i%6],r:[]});
-let cols=[nc(0)],act=0,params=[];
+let cols=[nc(0)],act=0,params=[],skip=false,dbt;
 $('#keys').innerHTML=KEYS.map(k=>`<option value="${k.toLowerCase()}">`).join('');
-$('#ps').innerHTML=PATS.map(p=>`<option>${p}</option>`).join('');
-$('#cmds').innerHTML=['Keys','Mouse','Timing','Flow'].map(g=>`<h3>${g}</h3>`+Object.keys(C).filter(c=>C[c].g==g).map(c=>`<button class="cb" onclick="add('${c}')">${c}<small>${C[c].h}</small></button>`).join('')).join('');
+$('#cmds').innerHTML=['Keys','Mouse','Timing','Flow'].map(g=>`<h3>${g}</h3>`+Object.keys(C).filter(c=>C[c].g==g&&c!='END').map(c=>`<button class="cb" data-c="${c}" draggable="true" onclick="add('${c}')">${c}<small>${C[c].h}</small></button>`).join('')).join('');
 const num=v=>/^-?\d+$/.test(v)||(/^\$\w+$/.test(v)&&params.some(p=>'$'+p.n==v)),
 pv=v=>/^-?\d+$/.test(v)?+v:+(params.find(p=>'$'+p.n==v)||{d:0}).d,okn=n=>/^[A-Za-z_]\w{0,19}$/.test(n);
 function chk(r){const s=C[r.c],a=r.a;
@@ -140,56 +149,68 @@ function est(k){let t=0,m=[1];k.r.forEach(r=>{const n=j=>pv(r.a[j]),M=m.reduce((
  if(r.c=='DELAY')c=(n(0)+Math.max(n(0),n(1)))/2;if(r.c=='HOLD')c=(n(1)+Math.max(n(1),n(2)))/2;if(r.c=='PATTERN')c=n(2)*Math.min(100,Math.max(1,n(3)))/100;if(r.c=='MOVE')c=n(2);
  if(r.c=='CLICK')c=n(1)*180;if(r.c=='KEY')c=150;if(r.c=='TYPE')c=r.a[0].length*80;if(r.c=='SCROLL')c=Math.abs(n(0))*55;
  if(r.c=='LOOP')m.push(n(0)||1);if(r.c=='END'&&m.length>1)m.pop();t+=c*M});return t/1000}
-function sync(){const out=src();$('#src').value=out;let ok=true,bad=0;
- document.querySelectorAll('.row').forEach(e=>{const m=chk(cols[e.dataset.c].r[e.dataset.i]);e.classList.toggle('bad',!!m);e.title=m;if(m)bad++});
+function sync(){const out=src();if(!skip)$('#src').value=out;let ok=true,bad=0;
+ document.querySelectorAll('.row').forEach(e=>{const rw=cols[e.dataset.c]&&cols[e.dataset.c].r[e.dataset.i];if(!rw)return;const m=chk(rw);e.classList.toggle('bad',!!m);e.title=m;if(m)bad++});
  cols.forEach(k=>{let d=0;k.r.forEach(r=>{if(r.c=='LOOP')d++;if(r.c=='END'&&--d<0)ok=false});if(d)ok=false});
  const pb=params.filter(p=>!okn(p.n)||+p.min>+p.max).length,n=cols.reduce((a,k)=>a+k.r.length,0);
  $('#lcd').classList.toggle('warn',!ok||bad||pb);
  $('#lcd').innerHTML=`COLUMNS ${cols.length}  LINES ${n}  PARAMS ${params.length}<br>`+(!ok?'LOOP / END MISMATCH':bad||pb?`${bad+pb} PROBLEM(S)`:`~${Math.max(...cols.map(est)).toFixed(1)} s PER PASS`);
  $('#pars').innerHTML=params.map(p=>`<option value="$${p.n}">`).join('');$('#addc').disabled=cols.length>=4;
- try{localStorage.setItem('mb2',out)}catch(e){}}
+ try{localStorage.setItem('mb2',out)}catch(e){}
+ if(!S.run)vDraw()}
 function fld(f,c,i,j,v){const[l,t,d,o]=f;v=v??d;
  return`<label><i>${l}</i>`+(t=='s'?`<select onchange="U(${c},${i},${j},this.value)">${o.map(x=>`<option${x==v?' selected':''}>${x}</option>`).join('')}</select>`:
  `<input class="${t}" value="${esc(v)}" ${t=='k'?'list=keys':t=='n'?'list=pars':''} oninput="U(${c},${i},${j},this.value)">`)+'</label>'}
 function render(){$('#cols').innerHTML=cols.map((k,c)=>{let d=0;return`<div class="col${c==act?' on':''}" data-c="${c}" style="--c:${k.c};width:${k.w||320}px" onclick="setAct(${c})"><i class="rz" data-c="${c}" title="drag to resize"></i><div class="ch"><button class="sw" title="change colour" onclick="cyc(${c})"></button><input class="cn" value="${esc(k.n)}" maxlength="12" oninput="cols[${c}].n=this.value;sync()"><button class="x" title="remove column" onclick="delC(${c})">&#10005;</button></div><div class="body" data-c="${c}">`+
  (k.r.map((r,i)=>{const s=C[r.c];if(r.c=='END')d=Math.max(0,d-1);
- const h=`<div class="row" data-c="${c}" data-i="${i}" style="margin-left:${d*18}px"><span class="grip" title="drag to reorder or move to another column">&#8942;&#8942;</span><b>${r.c}</b>${s.f.map((f,j)=>fld(f,c,i,j,r.a[j])).join('')}<span class="acts"><button class="x" title="duplicate" onclick="dup(${c},${i})">&#10697;</button><button class="x" title="delete" onclick="del(${c},${i})">&#10005;</button></span></div>`;
+ const e=r.c=='END',h=`<div class="row${e?' end':r.c=='LOOP'?' lp':''}" data-c="${c}" data-i="${i}" style="margin-left:${d*18}px">${e?'':'<span class="grip" title="drag to reorder or move to another column">&#8942;&#8942;</span>'}<b>${r.c}</b>${s.f.map((f,j)=>fld(f,c,i,j,r.a[j])).join('')}<span class="acts">${e?'':`<button class="x" title="duplicate" onclick="dup(${c},${i})">&#10697;</button>`}<button class="x" title="${r.c=='LOOP'||e?'remove loop (keeps its contents)':'delete'}" onclick="del(${c},${i})">&#10005;</button></span></div>`;
  if(r.c=='LOOP')d++;return h}).join('')||'<p class="empty">Empty. Pick a command on the left.</p>')+'</div></div>'}).join('');sync()}
 /* edge dragging (mouse/pen only; handles are hidden on touch and stacked layouts) */
 function rzDrag(e,get,set,lo,hi){if(e.pointerType=='touch'||e.button)return;e.preventDefault();e.stopPropagation();const el=e.currentTarget,x0=e.clientX,w0=get();
  el.setPointerCapture(e.pointerId);el.classList.add('drag');document.body.classList.add('rzing');
  const mv=m=>set(Math.max(lo,Math.min(hi,w0+(m.clientX-x0)*(el.dataset.d||1)))),up=()=>{el.classList.remove('drag');document.body.classList.remove('rzing');el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up)};
  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up)}
-$('#rzl').onpointerdown=e=>rzDrag(e,()=>$('#pal').offsetWidth,w=>document.documentElement.style.setProperty('--lw',w+'px'),170,480);
-$('#rzr').dataset.d=-1;$('#rzr').onpointerdown=e=>rzDrag(e,()=>$('#side').offsetWidth,w=>document.documentElement.style.setProperty('--rw',w+'px'),240,640);
+$('#rzl').onpointerdown=e=>rzDrag(e,()=>$('#pal').offsetWidth,w=>document.documentElement.style.setProperty('--lw',w+'px'),330,Math.max(330,Math.min(560,innerWidth-$('#side').offsetWidth-480)));
+$('#rzr').dataset.d=-1;$('#rzr').onpointerdown=e=>rzDrag(e,()=>$('#side').offsetWidth,w=>document.documentElement.style.setProperty('--rw',w+'px'),300,Math.max(300,Math.min(640,innerWidth-$('#pal').offsetWidth-480)));
 $('#cols').addEventListener('pointerdown',e=>{const z=e.target.closest('.rz');if(!z)return;const k=cols[z.dataset.c],col=z.parentNode;
- rzDrag({currentTarget:z,pointerType:e.pointerType,button:e.button,clientX:e.clientX,pointerId:e.pointerId,preventDefault:()=>e.preventDefault(),stopPropagation:()=>e.stopPropagation()},()=>col.offsetWidth,w=>{k.w=w;col.style.width=w+'px'},240,900)});
+ rzDrag({currentTarget:z,pointerType:e.pointerType,button:e.button,clientX:e.clientX,pointerId:e.pointerId,preventDefault:()=>e.preventDefault(),stopPropagation:()=>e.stopPropagation()},()=>col.offsetWidth,w=>{k.w=w;col.style.width=w+'px'},280,900)});
 const setAct=c=>{act=c;document.querySelectorAll('.col').forEach(e=>e.classList.toggle('on',+e.dataset.c==c))},
 cyc=c=>{cols[c].c=PAL[(PAL.indexOf(cols[c].c)+1)%6];render()},
 addC=()=>{if(cols.length<4){cols.push(nc(cols.length));act=cols.length-1;render()}},
 delC=c=>{if(cols.length>1){cols.splice(c,1);act=Math.min(act,cols.length-1);render()}else{cols[0].r=[];render()}};
 function pr(){$('#prm').innerHTML=params.map((p,i)=>`<div class="pr"><input value="${esc(p.n)}" title="name" oninput="P(${i},'n',this.value)"><input value="${p.d}" title="default" oninput="P(${i},'d',this.value)"><input value="${p.min}" title="min" oninput="P(${i},'min',this.value)"><input value="${p.max}" title="max" oninput="P(${i},'max',this.value)"><input value="${p.step}" title="step" oninput="P(${i},'step',this.value)"><button class="x" onclick="params.splice(${i},1);pr();sync()">&#10005;</button></div>`).join('')+(params.length?'<p class="hint">name, default, min, max, step</p>':'');sync()}
 const U=(c,i,j,v)=>{cols[c].r[i].a[j]=v;sync()},P=(i,k,v)=>{params[i][k]=v;$('#prm').children[i].classList.toggle('bad',!okn(params[i].n));sync()};
-function add(c,a){cols[act].r.push({c,a:a||C[c].f.map(f=>f[2])});render();const e=document.querySelector(`.col[data-c="${act}"] .row:last-of-type`);e&&e.scrollIntoView({block:'nearest',behavior:'smooth'})}
-const del=(c,i)=>{cols[c].r.splice(i,1);render()},dup=(c,i)=>{cols[c].r.splice(i+1,0,{c:cols[c].r[i].c,a:[...cols[c].r[i].a]});render()},addP=()=>{params.push({n:'value'+(params.length+1),d:10,min:0,max:100,step:1});pr()};
+/* LOOP and END always come as a pair */
+function ins(c,i,t){cols[c].r.splice(i,0,{c:t,a:C[t].f.map(f=>f[2])});if(t=='LOOP')cols[c].r.splice(i+1,0,{c:'END',a:[]})}
+function add(t,ci,i){ci=ci??act;act=ci;i=i??cols[ci].r.length;ins(ci,i,t);render();const e=document.querySelector(`.row[data-c="${ci}"][data-i="${i}"]`);e&&e.scrollIntoView({block:'nearest',behavior:'smooth'})}
+const mt=(c,i)=>{const r=cols[c].r;let d=0,k=r[i].c;if(k=='LOOP'){for(let j=i;j<r.length;j++){if(r[j].c=='LOOP')d++;if(r[j].c=='END'&&--d==0)return j}}else if(k=='END'){for(let j=i;j>=0;j--){if(r[j].c=='END')d++;if(r[j].c=='LOOP'&&--d==0)return j}}return -1},
+del=(c,i)=>{const j=mt(c,i);[i,j].filter(v=>v>=0).sort((a,b)=>b-a).forEach(v=>cols[c].r.splice(v,1));render()},
+dup=(c,i)=>{const r=cols[c].r;if(r[i].c=='END')return;const j=r[i].c=='LOOP'&&mt(c,i)>=0?mt(c,i):i;r.splice(j+1,0,...r.slice(i,j+1).map(x=>({c:x.c,a:[...x.a]})));render()},addP=()=>{params.push({n:'value'+(params.length+1),d:10,min:0,max:100,step:1});pr()};
 function load(t){params=[];cols=[nc(0)];let k=cols[0];t.split(/\r?\n/).forEach(l=>{const m=l.trim();if(!m)return;const[w,...rest]=m.split(/\s+/),W=w.toUpperCase();
  if(W=='PARAM'){const[n,d,lo,hi,st]=rest;params.push({n:n||'p',d:d||0,min:lo||0,max:hi||100,step:st||1});return}
  if(W=='TRACK'){if(k.r.length&&cols.length<4){k=nc(cols.length);cols.push(k)}if(rest[0])k.n=rest[0];return}
  if(/^(#|;|\/\/)/.test(m)||W=='REM'){k.r.push({c:'#',a:[m.replace(/^(#|;|\/\/|REM)\s?/i,'')]});return}
  const s=C[W];if(!s)return;const a=W=='TYPE'?[m.slice(w.length).trim()]:rest,o=[];
  s.f.forEach((f,j)=>{let v=a[j]??(j&&/^(DELAY|HOLD)$/.test(W)?o[j-1]:f[2]);if(f[1]=='s')v=f[3].find(x=>x==v.toUpperCase())||f[3].find(x=>x[0]==v[0].toUpperCase())||f[2];o[j]=v});k.r.push({c:W,a:o})});act=0;pr();render()}
-$('#src').onchange=e=>load(e.target.value);
+$('#src').oninput=e=>{clearTimeout(dbt);dbt=setTimeout(()=>{skip=true;load(e.target.value);skip=false},250)};
+$('#ex').innerHTML=[['Jiggler','jig','One column. Random mouse shapes with pauses in between.'],['Farm loop','farm','Three columns at once: walk, mouse pattern, clicker.']].map(([n,k,d])=>`<button class="ex" onclick="load(T.${k})"><b>${n}</b><small>${d}</small></button>`).join('');
 $('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(load);$('#fn').value=f.name.replace(/\.\w+$/,'')};
 function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([src()],{type:'text/plain'}));a.download=($('#fn').value.replace(/[^\w .-]/g,'_')||'macro')+'.macro';a.click()}
 function cp(){const t=$('#src');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(()=>document.execCommand('copy')).finally(()=>{$('#cpb').textContent='Copied';setTimeout(()=>$('#cpb').textContent='Copy',1200)})}
-/* drag rows: reorder, or move into another column */
-let dr=null,cc=$('#cols');
+/* drag and drop: palette -> column, rows within/between columns (a LOOP moves together with its END) */
+let dr=null,dc=null,cc=$('#cols');
+const clr=()=>document.querySelectorAll('.drop').forEach(c=>c.classList.remove('drop'));
+$('#cmds').addEventListener('dragstart',e=>{const b=e.target.closest('.cb');if(!b)return;dc=b.dataset.c;e.dataTransfer.effectAllowed='copy';e.dataTransfer.setData('text',dc)});
+$('#cmds').addEventListener('dragend',()=>{dc=null;clr()});
 cc.addEventListener('mousedown',e=>{if(e.target.classList.contains('grip'))e.target.parentNode.draggable=true});
-cc.addEventListener('dragstart',e=>{dr=[+e.target.dataset.c,+e.target.dataset.i];e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text','x')});
-cc.addEventListener('dragend',e=>{e.target.draggable=false;document.querySelectorAll('.drop').forEach(c=>c.classList.remove('drop'))});
-cc.addEventListener('dragover',e=>{if(!dr)return;const r=e.target.closest('.row'),b=e.target.closest('.body');if(!b)return;e.preventDefault();document.querySelectorAll('.drop').forEach(c=>c.classList.remove('drop'));r&&r.classList.add('drop')});
-cc.addEventListener('drop',e=>{const b=e.target.closest('.body');if(!b||!dr)return;e.preventDefault();const r=e.target.closest('.row'),tc=+b.dataset.c,x=cols[dr[0]].r.splice(dr[1],1)[0];
- cols[tc].r.splice(r?+r.dataset.i:cols[tc].r.length,0,x);dr=null;render()});
+cc.addEventListener('dragstart',e=>{const r=e.target.closest('.row');if(!r)return;dr=[+r.dataset.c,+r.dataset.i];e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text','x')});
+cc.addEventListener('dragend',e=>{e.target.draggable=false;dr=null;clr()});
+cc.addEventListener('dragover',e=>{if(!dr&&!dc)return;const k=e.target.closest('.col');if(!k)return;e.preventDefault();e.dataTransfer.dropEffect=dc?'copy':'move';clr();(e.target.closest('.row')||k.querySelector('.body')).classList.add('drop')});
+cc.addEventListener('drop',e=>{const k=e.target.closest('.col');if(!k||(!dr&&!dc))return;e.preventDefault();const tc=+k.dataset.c,r=e.target.closest('.row');let ti=r?+r.dataset.i:cols[tc].r.length;
+ if(dc){const t=dc;dc=null;add(t,tc,ti);return}
+ const[sc,si]=dr,S0=cols[sc].r,sj=S0[si].c=='LOOP'?mt(sc,si):si,e0=sj<0?si:sj;dr=null;
+ if(sc==tc&&ti>=si&&ti<=e0+1)return;
+ const blk=S0.splice(si,e0-si+1);if(sc==tc&&ti>e0)ti-=blk.length;cols[tc].r.splice(ti,0,...blk);act=tc;render()});
 /* pattern lab: same maths as the Flipper app */
 function mk(id,Rr){const T=6.2832,r=Rr*R(.7,1.3),ry=r*R(.5,1),rot=R(0,T),c=Math.cos(rot),s=Math.sin(rot),dir=I(2)?1:-1,ph=R(0,T),tu=1+I(3),kz=3+I(4),w=R(-.7,.7);
  let la=1+I(4),lb=1+I(4);if(la==lb)lb++;const A=[0,1].map(()=>[0,1,2].map(()=>({a:r*R(.2,.55),p:R(0,T),k:1+I(5)})));
@@ -203,16 +224,45 @@ function mk(id,Rr){const T=6.2832,r=Rr*R(.7,1.3),ry=r*R(.5,1),rot=R(0,T),c=Math.
  case'WANDER':A[0].forEach(o=>x+=o.a*Math.sin(T*o.k*t+o.p));A[1].forEach(o=>y+=o.a*Math.sin(T*o.k*t+o.p));break;
  default:x=r*Math.sin(Math.PI*t);y=ry*.3*Math.sin(T*kz*t)}return[x*c-y*s,x*s+y*c]},o=Q(0);
  return Array.from({length:161},(_,i)=>{const t=i/160,q=Q(t+w*Math.sin(T*t)/T);return[q[0]-o[0],q[1]-o[1]]})}
-let cur=null,t0=0;
-function draw(p){const cv=$('#cv'),c=cv.getContext('2d'),W=cv.width,H=cv.height;c.clearRect(0,0,W,H);if(!cur)return;
- let a=1e9,b=-1e9,e=1e9,f=-1e9;cur.forEach(([x,y])=>{a=Math.min(a,x);b=Math.max(b,x);e=Math.min(e,y);f=Math.max(f,y)});
- const s=Math.min((W-90)/(b-a||1),(H-90)/(f-e||1)),ox=W/2-(a+b)/2*s,oy=H/2-(e+f)/2*s,n=Math.ceil(160*p*$('#pc').value/100);
- c.lineJoin='round';c.beginPath();for(let i=0;i<=n;i++)c[i?'lineTo':'moveTo'](ox+cur[i][0]*s,oy+cur[i][1]*s);
- c.strokeStyle='#ff8200';c.lineWidth=3.5;c.stroke();
- c.fillStyle='#efe3cc';c.beginPath();c.arc(ox+cur[n][0]*s,oy+cur[n][1]*s,6,0,7);c.fill();
- c.strokeStyle='#efe3cc';c.lineWidth=2;c.beginPath();c.arc(ox,oy,9,0,7);c.stroke()}
-function roll(){cur=mk($('#ps').value,+$('#pr').value);t0=performance.now();(function f(){const p=Math.min(1,(performance.now()-t0)/1100);draw(p);if(p<1)requestAnimationFrame(f)})()}
-const useP=()=>add('PATTERN',[$('#ps').value,$('#pr').value,'1500',$('#pc').value]);
-$('#pr').oninput=e=>{$('#pv').textContent=e.target.value+'px'};$('#pc').oninput=e=>{$('#pcv').textContent=e.target.value+'%';draw(1)};$('#pr').onchange=roll;$('#ps').onchange=roll;
-let s0;try{s0=localStorage.getItem('mb2')}catch(e){}load(s0||T.farm);roll();
+/* script visualizer: every column runs as its own coroutine on a virtual clock */
+const rr=(a,b)=>b<=a?a:a+Math.floor(Math.random()*(b-a+1));
+let S={run:false,t:0,last:0,g:[],w:[],cur:[],lp:[],keys:{},trail:[[0,0,0]],clk:[],x:0,y:0,sp:5};
+function* trk(k,ci){const r=k.r,st=[];let pc=0,jit=15;
+ const n=(a,j)=>pv(a[j]),jt=ms=>ms*(1+(Math.random()*2-1)*jit/100),
+ mv=(dx,dy)=>{S.x+=dx;S.y+=dy;S.trail.push([S.x,S.y,ci]);if(S.trail.length>900)S.trail.shift()},dn=x=>{S.keys[x]=ci},up=x=>{delete S.keys[x]};
+ function* glide(dx,dy,ms){const N=Math.max(1,Math.ceil(ms/16));let sx=0,sy=0;for(let i=1;i<=N;i++){const u=i/N,e=u*u*(3-2*u),tx=Math.round(dx*e),ty=Math.round(dy*e);mv(tx-sx,ty-sy);sx=tx;sy=ty;yield 16}}
+ while(pc<r.length){const x=r[pc],a=x.a;S.cur[ci]=x.c+(a.length?' '+a.join(' '):'');
+  if(chk(x)){pc++;continue}
+  switch(x.c){
+  case'KEY':dn(a[0]);yield 60;up(a[0]);yield 40;break;
+  case'KEYDOWN':dn(a[0]);break;case'KEYUP':up(a[0]);break;
+  case'HOLD':dn(a[0]);yield jt(rr(n(a,1),n(a,2)));up(a[0]);break;
+  case'MDOWN':dn('mouse '+a[0].toLowerCase());break;case'MUP':up('mouse '+a[0].toLowerCase());break;
+  case'TYPE':yield a[0].length*80;break;
+  case'DELAY':yield jt(rr(n(a,0),n(a,1)));break;
+  case'JITTER':jit=n(a,0);break;
+  case'SCROLL':yield Math.abs(n(a,0))*55;break;
+  case'MOVE':yield*glide(n(a,0),n(a,1),n(a,2));break;
+  case'MOVE_RAND':{const m=n(a,0);yield*glide(rr(-m,m),rr(-m,m),rr(100,300));break}
+  case'CLICK':for(let i=0;i<n(a,1);i++){S.clk.push([S.x,S.y,S.t,ci]);if(S.clk.length>40)S.clk.shift();yield 150}break;
+  case'PATTERN':{const pts=mk(a[0],n(a,1)),tot=Math.max(2,Math.round(rr(n(a,2)*.8,n(a,2)*1.25)/16)),stp=Math.max(1,Math.floor(tot*Math.min(100,n(a,3))/100));let q=pts[0];
+   for(let i=1;i<=stp;i++){const p=pts[Math.min(160,Math.round(160*i/tot))];mv(Math.round(p[0])-Math.round(q[0]),Math.round(p[1])-Math.round(q[1]));q=p;yield 16}break}
+  case'LOOP':st.push({s:pc,n:n(a,0),k:0});break;
+  case'END':{const f=st[st.length-1];if(f){if(st.length==1)S.lp[ci]++;yield 1;if(++f.k<f.n||f.n==0)pc=f.s;else st.pop()}break}}
+  pc++}}
+function vRun(){S={run:true,t:0,last:performance.now(),g:cols.map((k,i)=>trk(k,i)),w:cols.map(()=>0),cur:[],lp:cols.map(()=>0),keys:{},trail:[[0,0,0]],clk:[],x:0,y:0,sp:+$('#vsp').value};requestAnimationFrame(vTick)}
+const vStop=()=>{S.run=false};
+function vTick(now){if(!S.run)return;const T=S.t+Math.min(80,now-S.last)*S.sp;S.last=now;
+ for(let g=0;g<4000;g++){let b=-1;S.w.forEach((w,i)=>{if(w!=null&&w<=T&&(b<0||w<S.w[b]))b=i});if(b<0)break;S.t=S.w[b];const r=S.g[b].next();S.w[b]=r.done?null:S.t+Math.max(0,+r.value||0)}
+ S.t=T;vDraw();if(S.w.some(w=>w!=null))requestAnimationFrame(vTick);else S.run=false}
+function vDraw(){const cv=$('#cv'),c=cv.getContext('2d'),W=cv.width,H=cv.height,tr=S.trail;c.clearRect(0,0,W,H);
+ let a=-60,b=60,e=-60,f=60;tr.forEach(([x,y])=>{a=Math.min(a,x);b=Math.max(b,x);e=Math.min(e,y);f=Math.max(f,y)});
+ const s=Math.min((W-80)/(b-a),(H-80)/(f-e),3),ox=W/2-(a+b)/2*s,oy=H/2-(e+f)/2*s,col=i=>cols[i]?cols[i].c:'#ff8200';c.lineCap='round';c.lineWidth=3;
+ for(let i=1;i<tr.length;i++){c.strokeStyle=col(tr[i][2]);c.globalAlpha=.2+.8*i/tr.length;c.beginPath();c.moveTo(ox+tr[i-1][0]*s,oy+tr[i-1][1]*s);c.lineTo(ox+tr[i][0]*s,oy+tr[i][1]*s);c.stroke()}
+ S.clk.forEach(([x,y,t,ci])=>{const u=(S.t-t)/500;if(u>=0&&u<1){c.strokeStyle=col(ci);c.globalAlpha=1-u;c.beginPath();c.arc(ox+x*s,oy+y*s,8+u*30,0,7);c.stroke()}});c.globalAlpha=1;
+ c.strokeStyle='#efe3cc';c.beginPath();c.arc(ox,oy,9,0,7);c.stroke();c.fillStyle='#efe3cc';c.beginPath();c.arc(ox+S.x*s,oy+S.y*s,7,0,7);c.fill();
+ $('#vt').textContent=(S.t/1000).toFixed(1)+' s';
+ $('#vk').innerHTML=Object.keys(S.keys).map(k=>`<b style="background:${col(S.keys[k])}">${esc(k)}</b>`).join('');
+ $('#vs').innerHTML=cols.map((k,i)=>`<div style="--c:${k.c}"><span style="color:${k.c}">${esc(k.n)}</span> ${esc(S.cur[i]||'idle')}${S.lp[i]?'  x'+S.lp[i]:''}</div>`).join('')}
+let s0;try{s0=localStorage.getItem('mb2')}catch(e){}$('#vsp').onchange=e=>{S.sp=+e.target.value};load(s0||T.farm);
 </script></body></html>
