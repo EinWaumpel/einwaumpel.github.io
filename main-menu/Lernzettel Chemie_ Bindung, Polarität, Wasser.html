@@ -48,7 +48,29 @@ html.js mark{background:linear-gradient(var(--hi),var(--hi)) 0 0/0 100% no-repea
 .mol{cursor:pointer;outline:none;transition:opacity .25s,transform .25s;transform-box:fill-box;transform-origin:center}.mol:hover,.mol:focus-visible,.mol.sel{transform:scale(1.07)}svg:has(.sel) .mol:not(.sel){opacity:.4}
 .ht td[data-e]{cursor:pointer;transition:box-shadow .15s}.ht td[data-e]:hover{box-shadow:inset 0 0 0 3px #16222B}.ht td.pk{box-shadow:inset 0 0 0 4px var(--neg)}
 .rows div{transition:background .2s,padding .2s}.rows div:hover{background:var(--soft);padding-left:.8rem}
-.lab{background:var(--soft);padding:1.2rem;margin-top:2rem;border-top:4px solid var(--ink)}#sl{width:100%;accent-color:var(--neg);height:2rem}#ca,#cb{stroke:currentColor;stroke-width:3;transition:fill .2s}
+.lab{background:var(--soft);padding:1.2rem;margin-top:2rem;border-top:4px solid var(--ink)}
+/* Dipol-Dipol-Wechselwirkungen */
+.ddw-section{background:var(--soft);max-width:none;border-top:2px solid var(--ink)}
+.ddw-inner{max-width:1080px;margin:0 auto}
+.ddw-intro{max-width:70ch}
+.ddw-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;margin:1.5rem 0}
+.ddw-visual{background:var(--paper);border:1px solid var(--line);padding:1.25rem clamp(.8rem,3vw,2rem);min-width:0}
+.ddw-pair{display:flex;align-items:center;justify-content:center;gap:.45rem;flex-wrap:nowrap;font-family:var(--d);font-weight:800;font-size:clamp(1.05rem,3vw,1.65rem)}
+.ddw-atom{display:inline-flex;align-items:baseline;gap:.12rem;padding:.45rem .55rem;border:2px solid currentColor;border-radius:999px;white-space:nowrap}
+.ddw-atom.pos{color:var(--pos)}
+.ddw-atom.neg{color:var(--neg)}
+.ddw-atom sup{font-size:.58em}
+.ddw-bond{width:clamp(12px,3vw,28px);height:3px;background:var(--ink);flex:0 1 28px}
+.ddw-gap{display:flex;flex-direction:column;align-items:center;gap:.1rem;color:var(--mute);font:700 .78rem var(--d);text-align:center;min-width:40px}
+.ddw-gap span:first-child{font-size:1.3rem;letter-spacing:.08em;color:var(--neg)}
+.ddw-caption{font-size:.86rem;color:var(--mute);margin:.9rem 0 0;text-align:center;line-height:1.45}
+.ddw-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0}
+.ddw-fact{border-top:3px solid var(--ink);padding:.7rem 0}
+.ddw-fact b{font:700 1rem var(--d);display:block;margin-bottom:.25rem}
+.ddw-section .kasten{max-width:none}
+@media(max-width:800px){.ddw-grid{grid-template-columns:1fr;gap:1rem}.ddw-facts{grid-template-columns:1fr}}
+@media(max-width:420px){.ddw-pair{gap:.22rem;font-size:1rem}.ddw-atom{padding:.35rem .38rem}.ddw-bond{width:10px}.ddw-gap{min-width:32px;font-size:.68rem}}
+#sl{width:100%;accent-color:var(--neg);height:2rem}#ca,#cb{stroke:currentColor;stroke-width:3;transition:fill .2s}
 @media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){#hw{animation:fl 7s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-10px) rotate(-3deg)}}}
 @media print{nav{display:none}.w{padding:1.2rem 0}section{break-inside:avoid}.band{background:none;color:#000;border-top:2px solid #000}body{font-size:10.5pt}}
 </style><script>document.documentElement.className="js"</script></head><body>
@@ -59,11 +81,11 @@ html.js mark{background:linear-gradient(var(--hi),var(--hi)) 0 0/0 100% no-repea
 <g id="N"><circle r="24" class="aN"/><text class="tw" text-anchor="middle" y="7" font-size="20">N</text></g>
 <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs></svg>
 
-<div id="bar"></div><nav aria-label="Themen"><a href="#t1">1 Bindung</a><a href="#t2">2 Raumbau</a><a href="#t3">3 Polar / unpolar</a><a href="#t4">4 Dipol</a><a href="#t5">5 EN-Werte</a><a href="#t6">6 H-Brücken</a><a href="#test">Selbsttest</a></nav>
+<div id="bar"></div><nav aria-label="Themen"><a href="#t1">1 Bindung</a><a href="#t2">2 Raumbau</a><a href="#t3">3 Polar / unpolar</a><a href="#t4">4 Dipol</a><a href="#t5">5 EN-Werte</a><a href="#dipol-dipol">6 Dipol-Dipol Wechselwirkung</a><a href="#t6">7 H-Brücken</a><a href="#test">Selbsttest</a></nav>
 
 <header class="w hero">
 <div><h1>Moleküle, Polarität und warum Wasser tropft</h1>
-<p>Sechs Themen für deine Chemiearbeit. Alles, was du wissen musst, mit Bildern zum Merken. Das Wasser-Molekül rechts begleitet dich durch den ganzen Zettel.</p></div>
+<p>Sieben Themen für deine Chemiearbeit. Alles, was du wissen musst, mit Bildern zum Merken. Das Wasser-Molekül rechts begleitet dich durch den ganzen Zettel.</p></div>
 <svg id="hw" viewBox="0 0 320 300" role="img" aria-label="Wassermolekül mit Teilladungen">
 <line class="ln" x1="160" y1="105" x2="75" y2="190"/><line class="ln" x1="160" y1="105" x2="245" y2="190"/>
 <use href="#O" x="160" y="105" transform="translate(160 105) scale(1.7) translate(-160 -105)"/>
@@ -161,82 +183,76 @@ html.js mark{background:linear-gradient(var(--hi),var(--hi)) 0 0/0 100% no-repea
 
 
 <!-- 6 · Dipol-Dipol-Wechselwirkungen -->
-<section id="dipol-dipol">
-  <h2>6 · Dipol-Dipol-Wechselwirkungen</h2>
-
-  <p>
-    Zwischen polaren Molekülen wirken Anziehungskräfte.
-    Diese nennt man <strong>Dipol-Dipol-Wechselwirkungen</strong>.
-    Sie entstehen durch die Anziehung entgegengesetzter
-    Teilladungen (δ+ und δ−) benachbarter Moleküle.
-  </p>
-
-  <div class="merke">
-    <strong>Merke:</strong>
-    Das δ+-Ende eines Dipolmoleküls zieht das δ−-Ende
-    eines anderen Dipolmoleküls an.
-  </div>
-
-  <h3>Beispiel: Chlorwasserstoff (HCl)</h3>
-
-  <p>
-    Chlor ist elektronegativer als Wasserstoff.
-    Deshalb ist das Chloratom δ− und das Wasserstoffatom δ+.
-    Benachbarte HCl-Moleküle richten sich so aus,
-    dass sich entgegengesetzte Teilladungen anziehen.
-  </p>
-
-  <div class="dipol-demo">
-    <div class="molecule">
-      <span class="positive">H<sup>δ+</sup></span>
-      <span class="bond"></span>
-      <span class="negative">Cl<sup>δ−</sup></span>
-    </div>
-
-    <div class="attraction">⋯ Anziehung ⋯</div>
-
-    <div class="molecule">
-      <span class="positive">H<sup>δ+</sup></span>
-      <span class="bond"></span>
-      <span class="negative">Cl<sup>δ−</sup></span>
-    </div>
-
-    <p class="hint">
-      Schematische Darstellung: Das δ+-Ende eines
-      Moleküls zieht das δ−-Ende eines Nachbarmoleküls an.
+<section id="dipol-dipol" class="w ddw-section">
+  <div class="ddw-inner">
+    <h2>6 · Dipol-Dipol-Wechselwirkungen</h2>
+    <p class="ddw-intro">
+      Zwischen <mark>polaren Molekülen</mark> wirken Anziehungskräfte:
+      Das δ⁺-Ende eines Moleküls zieht das δ⁻-Ende eines anderen Moleküls an.
+      Diese Anziehung nennt man <b>Dipol-Dipol-Wechselwirkung</b>.
     </p>
+
+    <div class="ddw-grid">
+      <div>
+        <h3>Beispiel: Chlorwasserstoff (HCl)</h3>
+        <p>
+          Chlor ist elektronegativer als Wasserstoff und zieht das gemeinsame
+          Bindungselektronenpaar stärker an. Deshalb ist H leicht positiv (δ⁺)
+          und Cl leicht negativ (δ⁻).
+        </p>
+        <div class="kasten">
+          <b>Merke:</b> Dipol-Dipol-Wechselwirkungen wirken zwischen
+          permanenten Dipolmolekülen – nicht innerhalb einer Atombindung.
+        </div>
+      </div>
+
+      <div class="ddw-visual" role="img"
+           aria-label="Zwei HCl-Moleküle: Das positiv teilgeladene Wasserstoffende des zweiten Moleküls liegt neben dem negativ teilgeladenen Chlorende des ersten Moleküls.">
+        <div class="ddw-pair">
+          <span class="ddw-atom pos">H<sup>δ⁺</sup></span>
+          <span class="ddw-bond"></span>
+          <span class="ddw-atom neg">Cl<sup>δ⁻</sup></span>
+          <span class="ddw-gap"><span>⋯</span><span>Anziehung</span></span>
+          <span class="ddw-atom pos">H<sup>δ⁺</sup></span>
+          <span class="ddw-bond"></span>
+          <span class="ddw-atom neg">Cl<sup>δ⁻</sup></span>
+        </div>
+        <p class="ddw-caption">
+          Schematisch: Zwischen Cl (δ⁻) und H (δ⁺) benachbarter HCl-Moleküle
+          wirkt eine Anziehung.
+        </p>
+      </div>
+    </div>
+
+    <h3>Was bewirken diese Kräfte?</h3>
+    <div class="ddw-facts">
+      <div class="ddw-fact">
+        <b>Zusammenhalt</b>
+        Die Moleküle ziehen sich gegenseitig an.
+      </div>
+      <div class="ddw-fact">
+        <b>Verdampfen</b>
+        Beim Übergang in die Gasphase müssen Anziehungen überwunden werden.
+      </div>
+      <div class="ddw-fact">
+        <b>Siedetemperatur</b>
+        Stärkere zwischenmolekulare Kräfte führen im Allgemeinen zu höheren
+        Siedetemperaturen – bei vergleichbaren Stoffen.
+      </div>
+    </div>
+
+    <div class="kasten">
+      <b>Zusammenhang mit Wasserstoffbrücken:</b>
+      Wasserstoffbrücken sind eine besonders starke, spezielle Form der
+      Dipol-Dipol-Wechselwirkung. Sie treten typischerweise auf, wenn H an
+      F, O oder N gebunden ist und mit einem geeigneten freien Elektronenpaar
+      eines Nachbarmoleküls wechselwirkt.
+    </div>
   </div>
-
-  <h3>Auswirkungen auf Stoffeigenschaften</h3>
-
-  <ul>
-    <li>Die Moleküle ziehen sich gegenseitig an.</li>
-    <li>Es wird Energie benötigt, um diese Anziehung
-        beim Verdampfen zu überwinden.</li>
-    <li>Stärkere zwischenmolekulare Anziehung kann
-        zu höheren Siedetemperaturen führen.</li>
-  </ul>
-
-  <div class="merke">
-    <strong>Wichtig:</strong>
-    Dipol-Dipol-Wechselwirkungen wirken zwischen
-    Molekülen und sind keine Atombindungen innerhalb
-    eines Moleküls.
-  </div>
-
-  <h3>Zusammenhang mit Wasserstoffbrücken</h3>
-
-  <p>
-    Wasserstoffbrücken sind eine besonders starke
-    Sonderform der Dipol-Dipol-Wechselwirkungen.
-    Sie treten auf, wenn Wasserstoff an F, O oder N
-    gebunden ist und mit einem geeigneten freien
-    Elektronenpaar eines Nachbarmoleküls wechselwirkt.
-  </p>
 </section>
   
 
-<section id="t6" class="w" style="background:var(--soft);max-width:none"><div style="max-width:1080px;margin:0 auto">
+<section id="t6" class="w" style="max-width:none"><div style="max-width:1080px;margin:0 auto">
 <h2>7 · Wasserstoffbrücken und Oberflächenspannung</h2>
 <div class="two"><div>
 <p>Ein H-Atom, das an <b>F, O oder N</b> gebunden ist, trägt ein starkes δ+. Es zieht ein freies Elektronenpaar von F, O oder N eines <i>Nachbar</i>moleküls an. Das ist die <mark>Wasserstoffbrückenbindung</mark>: eine Anziehung zwischen Molekülen, kein Bruch innerhalb des Moleküls.</p>
@@ -269,17 +285,7 @@ html.js mark{background:linear-gradient(var(--hi),var(--hi)) 0 0/0 100% no-repea
 <details><summary>Wie ändert sich die EN in Periode 3 von Na nach Cl?</summary><p>Sie steigt (0,9 bis 3,0), weil die Kernladung wächst und der Atomradius sinkt.</p></details>
 <details><summary>Zwischen welchen Teilchen wirkt eine Wasserstoffbrücke?</summary><p>Zwischen dem δ+-H eines Moleküls (gebunden an F, O oder N) und dem freien Elektronenpaar von F, O oder N eines anderen Moleküls.</p></details>
 <details><summary>Warum bildet Wasser Tropfen?</summary><p>Die Oberflächenspannung zieht die Randmoleküle nach innen, so entsteht die kleinstmögliche Oberfläche.</p></details>
-<details>
-  <summary>
-    Zwischen welchen Molekülen wirken
-    Dipol-Dipol-Wechselwirkungen?
-  </summary>
-  <p>
-    Zwischen permanenten Dipolmolekülen.
-    Das δ+-Ende eines Moleküls zieht das
-    δ−-Ende eines anderen Moleküls an.
-  </p>
-</details>
+<details><summary>Zwischen welchen Molekülen wirken Dipol-Dipol-Wechselwirkungen?</summary><p>Zwischen permanenten Dipolmolekülen. Das δ+-Ende eines Moleküls zieht das δ−-Ende eines anderen Moleküls an.</p></details>
 </section>
 <footer>Viel Erfolg bei der Arbeit!</footer>
 <script>
